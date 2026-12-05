@@ -5,5 +5,8 @@ import tailwind from "@astrojs/tailwind";
 // https://astro.build/config
 export default defineConfig({
   site: 'https://mfranck340.github.io',
-  integrations: [mdx(), tailwind()]
+  integrations: [mdx(), tailwind()],
+  vite: {
+    optimizeDeps: { exclude: ['three'] },
+  },
 });

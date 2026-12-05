@@ -16,7 +16,6 @@ const newsGroups = news.map((yearGroup) => ({
       analyticsLabel: `${yearGroup.year}-${item.date}-${plainTitle}`,
       hasImage: Boolean(item.image),
       image: item.image ?? publication?.figures[0].src ?? defaultNewsImage,
-      imageAlt: item.imageAlt ?? publication?.figures[0].alt ?? "",
       imagePosition: item.imagePosition ?? "center",
       eventLayout: item.eventLayout ?? "split",
       milestoneType: item.milestoneType ?? "Milestone",
@@ -82,7 +81,7 @@ const newsGroups = news.map((yearGroup) => ({
                 >
                   <img
                     src={item.image}
-                    alt={item.imageAlt}
+                    alt=""
                     loading="lazy"
                     class="h-48 w-full object-contain transition-transform duration-300 group-hover:scale-105 md:h-full"
                     style={`object-position: ${item.imagePosition};`}
@@ -131,7 +130,7 @@ const newsGroups = news.map((yearGroup) => ({
 
           {item.cardType === "event" && (
             <article class="group overflow-hidden rounded-lg border border-base-300 bg-base-100 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-secondary/60 hover:shadow-md">
-              {item.eventLayout === "wide-image" || !item.hasImage ? (
+              {item.eventLayout === "wide-image" ? (
                 <>
                   <div class="p-6">
                     <div class="mb-5 flex items-center gap-3">
@@ -179,7 +178,7 @@ const newsGroups = news.map((yearGroup) => ({
                     >
                       <img
                         src={item.image}
-                        alt={item.imageAlt}
+                        alt=""
                         loading="lazy"
                         class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                         style={`object-position: ${item.imagePosition};`}
@@ -235,7 +234,7 @@ const newsGroups = news.map((yearGroup) => ({
                   >
                     <img
                       src={item.image}
-                      alt={item.imageAlt}
+                      alt=""
                       loading="lazy"
                       class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                       style={`object-position: ${item.imagePosition};`}

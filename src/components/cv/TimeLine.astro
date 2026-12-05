@@ -14,8 +14,8 @@ const { title, subtitle, badge } = Astro.props;
       {badge && <span class="badge badge-outline shrink-0">{badge}</span>}
     </div>
     <span class="text-sm font-semibold text-primary">{subtitle}</span>
-    <p class="mt-3 text-base-content/75">
+    <div class="mt-3 text-base-content/75">
       <slot />
-    </p>
+    </div>
   </div>
 </div>

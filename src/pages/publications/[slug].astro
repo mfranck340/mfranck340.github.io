@@ -1,7 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { publications } from "../../content/publications";
-import { SCHOLAR_URL } from "../../config";
 
 export function getStaticPaths() {
   return publications.map((publication) => ({
@@ -24,7 +23,7 @@ const readingLinks = [publication.original ?? publication.conferenceReference, .
 >
   <article class="mb-12 mt-3 sm:mt-5">
     <a href="/publications/" class="link link-primary mb-6 inline-block text-sm font-semibold underline-offset-4">
-      <span aria-hidden="true">← </span>Research
+      <span aria-hidden="true">← </span>All publications
     </a>
 
     <header class="border-b border-base-300 pb-7">
@@ -63,6 +62,7 @@ const readingLinks = [publication.original ?? publication.conferenceReference, .
 
     <section class="rounded-xl border border-base-300 bg-base-200/65 p-5 sm:p-6">
       <h2 class="mb-3 text-2xl font-bold">{publication.original ? 'Original publication' : 'Conference reference'}</h2>
+      {!publication.original && <p class="mb-4 text-base-content/75">The full paper link is pending.</p>}
       <div class="flex flex-wrap gap-3">
         {readingLinks.map((link, index) => link && (
           <a
@@ -75,7 +75,6 @@ const readingLinks = [publication.original ?? publication.conferenceReference, .
             data-analytics-label={`${publication.slug}:${link.label}`}
           >{link.label} <span aria-hidden="true">↗</span></a>
         ))}
-        {!publication.original && <a class="btn btn-outline" href={SCHOLAR_URL}>Google Scholar</a>}
       </div>
     </section>
   </article>

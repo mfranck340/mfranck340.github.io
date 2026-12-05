@@ -36,7 +36,7 @@ export const publications: Publication[] = [
     summary: 'A reproducible CARLA benchmark compares four vehicle route-tracking controllers for accuracy, comfort, robustness and computation time.',
     overview: [
       'Comparing controllers is difficult when each one runs under different conditions. This benchmark puts LQR, MPC, adaptive MPC and DeePC on the same reference route and speed profile, with shared sampling times, actuation limits and evaluation metrics.',
-      'The study evaluates lateral and speed error, comfort, robustness and computation time. The case study uses the released simulation logs to illustrate how controller rankings depend on the metric and experimental conditions.',
+      'In the benchmark, LQR was the most accurate laterally and the least computationally expensive. DeePC tracked speed most closely, while adaptive NMPC offered a balance between smoothness and real-time computation. The project repository provides the controller code, configurations and selected simulation logs.',
     ],
     figures: [
       {
@@ -51,10 +51,7 @@ export const publications: Publication[] = [
       },
     ],
     conferenceReference: { label: 'IEEE ITSC 2026 conference booklet (PDF)', url: 'https://www.itsc2026naplestalentportal.com/wp-content/uploads/2026/09/ITSC2026_booklet.pdf#page=56' },
-    resources: [
-      { label: 'Code and benchmark data', url: 'https://github.com/mfranck340/route-tracking-benchmark' },
-      { label: 'Case study and results', url: '/work/route-tracking-benchmark/' },
-    ],
+    resources: [{ label: 'Code and benchmark data', url: 'https://github.com/mfranck340/route-tracking-benchmark' }],
   },
   {
     slug: 'state-estimation-localization-mapping-scaled-racing-robot2026',

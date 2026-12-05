@@ -2,6 +2,7 @@
 import BaseHead from "../components/BaseHead.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import GoogleAnalytics from "../components/GoogleAnalytics.astro";
 import SideBar from "../components/SideBar.astro";
 import { ViewTransitions } from "astro:transitions";
 
@@ -23,15 +24,12 @@ const {
 <html lang="en" data-theme="light">
   <head>
     <script is:inline>
-      (() => {
-        try {
-          const theme = localStorage.getItem("theme");
-          if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
-        } catch { /* Storage is optional. */ }
-      })();
+      const savedTheme = localStorage.getItem("theme");
+      document.documentElement.dataset.theme = savedTheme || "light";
     </script>
     <BaseHead title={title} description={description} image={image} imageAlt={imageAlt} ogType={ogType} noindex={noindex} />
     <slot name="head" />
+    <GoogleAnalytics />
     {TRANSITION_API && <ViewTransitions />}
   </head>
   <body>
@@ -41,7 +39,7 @@ const {
       <div class="drawer-content bg-base-100">
         <Header title={SITE_TITLE} sideBarActiveItemID={sideBarActiveItemID} />
         <div class="md:flex md:justify-center">
-          <main id="main-content" tabindex="-1" class="w-full min-w-0 max-w-[940px] scroll-mt-20 px-5 pt-6 sm:px-6 sm:pt-10">
+          <main id="main-content" class="w-full max-w-[900px] scroll-mt-20 px-5 pt-6 sm:px-6 sm:pt-10">
             <slot />
           </main>
         </div>
@@ -50,27 +48,47 @@ const {
       {includeSidebar && <SideBar sideBarActiveItemID={sideBarActiveItemID} />}
     </div>
     <script>
-      const currentTheme = () => document.documentElement.dataset.theme === "dark" ? "dark" : "light";
-      const updateToggleLabels = () => {
-        const label = currentTheme() === "dark" ? "Switch to light theme" : "Switch to dark theme";
-        document.querySelectorAll("[data-theme-toggle]").forEach((toggle) => toggle.setAttribute("aria-label", label));
-      };
-      updateToggleLabels();
-      document.addEventListener("astro:page-load", updateToggleLabels);
-      document.addEventListener("click", (event) => {
-        if (!(event.target instanceof Element) || !event.target.closest("[data-theme-toggle]")) return;
-        const theme = currentTheme() === "dark" ? "light" : "dark";
+      const getStoredTheme = () => localStorage.getItem("theme") || "light";
+      const applyTheme = (theme) => {
         document.documentElement.dataset.theme = theme;
-        try { localStorage.setItem("theme", theme); } catch { /* Storage is optional. */ }
-        updateToggleLabels();
-      });
+      };
+
+      const setupThemeToggle = () => {
+        const themeToggle = document.getElementById("theme-toggle");
+        const sunIcon = document.getElementById("theme-toggle-sun");
+        const moonIcon = document.getElementById("theme-toggle-moon");
+
+        const setToggleState = (theme) => {
+          const isDark = theme === "dark";
+          sunIcon?.classList.toggle("hidden", !isDark);
+          moonIcon?.classList.toggle("hidden", isDark);
+          themeToggle?.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
+        };
+
+        const currentTheme = document.documentElement.dataset.theme || getStoredTheme();
+        applyTheme(currentTheme);
+        setToggleState(currentTheme);
+
+        if (!themeToggle) return;
+
+        themeToggle.onclick = () => {
+          const theme = document.documentElement.dataset.theme || "light";
+          const nextTheme = theme === "dark" ? "light" : "dark";
+          applyTheme(nextTheme);
+          localStorage.setItem("theme", nextTheme);
+          setToggleState(nextTheme);
+        };
+      };
+
+      setupThemeToggle();
+      document.addEventListener("astro:page-load", setupThemeToggle);
       document.addEventListener("astro:before-swap", (event) => {
-        event.newDocument.documentElement.dataset.theme = currentTheme();
+        event.newDocument.documentElement.dataset.theme = getStoredTheme();
       });
       window.addEventListener("storage", (event) => {
         if (event.key === "theme") {
-          document.documentElement.dataset.theme = event.newValue === "dark" ? "dark" : "light";
-          updateToggleLabels();
+          applyTheme(event.newValue || "light");
+          setupThemeToggle();
         }
       });
     </script>

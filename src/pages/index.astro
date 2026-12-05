@@ -1,8 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { news } from '../content/news';
-import { featuredWork } from '../content/work';
-import { CONTACT_EMAIL, LINKEDIN_URL, GITHUB_URL, SCHOLAR_URL, ORCID_URL, CV_PDF, SITE_TITLE, SITE_ROLE, SITE_DESCRIPTION } from '../config';
+import { CONTACT_EMAIL, LINKEDIN_URL, GITHUB_URL, SCHOLAR_URL, ORCID_URL, CV_PDF, SITE_TITLE, SITE_DESCRIPTION } from '../config';
 
 const homeUrl = new URL('/', Astro.site ?? Astro.url.origin);
 const websiteId = new URL('#website', homeUrl).href;
@@ -25,7 +24,7 @@ const profile = {
         name: SITE_TITLE,
         url: homeUrl.href,
         description: SITE_DESCRIPTION,
-        jobTitle: SITE_ROLE,
+        jobTitle: 'Software Engineer',
         image: new URL('/profile.webp', homeUrl).href,
         sameAs: [GITHUB_URL, LINKEDIN_URL, SCHOLAR_URL, ORCID_URL],
       },
@@ -35,58 +34,48 @@ const profile = {
 
 const latestNews = news
   .flatMap((yearGroup) => yearGroup.items.map((item) => ({ ...item, year: yearGroup.year })))
-  .filter((item) => item.cardType === 'event')
-  .slice(0, 2)
+  .slice(0, 3)
   .map((item) => ({
     ...item,
     title: item.homeTitle ?? item.title,
     summary: item.homeSummary ?? item.description.replace(/<[^>]*>/g, ''),
-    href: `/news/#${item.slug ?? `news-year-${item.year}`}`,
+    href: item.publicationSlug
+      ? `/publications/${item.publicationSlug}/`
+      : `/news/#${item.slug ?? `news-year-${item.year}`}`,
   }));
+
+const skills = ["Python", "C", "Java", "TypeScript", "SQL", "PyTorch", "ROS 2", "PostgreSQL", "MongoDB", "Docker", "Azure", "Linux", "MQTT"];
 ---
 
-<BaseLayout title={`${SITE_TITLE} | ${SITE_ROLE}`} sideBarActiveItemID="home">
+<BaseLayout title="Franck Fierro | Software Engineer in Madrid" sideBarActiveItemID="home">
   <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(profile).replace(/</g, '\\u003c')} />
-  <section class="portfolio-intro pb-9 pt-3 sm:pb-12 sm:pt-8" aria-labelledby="home-title">
-    <h1 id="home-title" class="text-xl font-semibold text-base-content sm:text-2xl">Hey, I’m Franck Fierro.</h1>
-    <p class="mt-3 max-w-3xl text-balance text-[clamp(2.25rem,9vw,3rem)] font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">Building intelligent systems.</p>
-    <p class="mt-5 max-w-2xl text-lg leading-relaxed text-base-content/80">
-      I’m a software and research engineer at the University of Alcalá. I build and evaluate software for autonomous vehicles, with a focus on performance, reliability and reproducible experiments.
+  <section class="pb-8 sm:mt-5" aria-labelledby="home-title">
+    <h1 id="home-title" class="text-4xl font-bold sm:text-5xl">Franck Fierro</h1>
+    <p class="py-3 text-2xl font-bold text-primary sm:text-3xl">Software Engineer · Backend, Data &amp; ML for real-time systems</p>
+    <p class="max-w-3xl text-lg text-base-content/80">
+      I build reliable, data-heavy software that runs on real hardware: sensor and telemetry pipelines,
+      real-time control and performance benchmarking for autonomous vehicles, with a background in security.
     </p>
-    <div class="mt-6 flex flex-wrap gap-3">
-      <a href="#selected-work" class="btn btn-primary" data-analytics-event="navigation_click" data-analytics-label="home_selected_work">View my work <span aria-hidden="true">↓</span></a>
-      <a href={CV_PDF} download class="btn btn-outline" data-analytics-event="cv_download" data-analytics-label="home_cv_pdf">Download CV</a>
-    </div>
-    <div class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-base-content/75">
-      <span class="basis-full sm:basis-auto">RobeSafe Research Group · Madrid, Spain</span>
-      <a href={GITHUB_URL} class="link link-primary font-semibold underline-offset-4">GitHub</a>
-      <a href={LINKEDIN_URL} class="link link-primary font-semibold underline-offset-4">LinkedIn</a>
-    </div>
-  </section>
+    <p class="mt-3 max-w-3xl text-base-content/65">
+      Currently a PhD researcher in AI for autonomous driving at the
+      <a href="https://www.linkedin.com/company/robesafe-research-group/" class="link link-primary no-underline" data-analytics-event="profile_link_click" data-analytics-category="engagement" data-analytics-label="robesafe_group">RobeSafe Research Group</a>,
+      University of Alcalá. B.Sc. Computer Science and M.Sc. Cybersecurity, where I
+      <a href="/news/#cybersecurity-masters-extraordinary-award" class="link link-primary underline-offset-4">ranked first in my cohort</a>.
+    </p>
 
-  <section id="selected-work" class="mb-12 scroll-mt-24 border-t border-base-300 pt-7 sm:pt-9" aria-labelledby="work-title">
-    <h2 id="work-title" class="mb-5 text-3xl font-bold tracking-tight sm:text-4xl">Selected Work</h2>
-    <div class="grid gap-5 md:grid-cols-2">
-      {featuredWork.map((project, index) => (
-        <article class="overflow-hidden rounded-xl border border-base-300 bg-base-100">
-          <a href={`/work/${project.slug}/`} class="group block h-full focus-visible:outline focus-visible:-outline-offset-2 focus-visible:outline-primary" data-analytics-event="work_click" data-analytics-label={project.slug}>
-            <img src={project.image} alt={project.imageAlt} width={project.width} height={project.height} class="aspect-[16/9] w-full bg-base-200 object-cover" decoding="async" loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : undefined} />
-            <div class="p-5 sm:p-6">
-              <p class="text-sm font-semibold text-primary">{project.field}</p>
-              <h3 class="mt-1 text-2xl font-bold group-hover:text-primary">{project.title}</h3>
-              <p class="mt-2 text-base-content/75">{project.summary}</p>
-              <p class="mt-4 text-sm font-semibold text-primary">Read case study <span aria-hidden="true">→</span></p>
-            </div>
-          </a>
-        </article>
-      ))}
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a href={CV_PDF} download class="btn btn-primary" data-analytics-event="cv_download" data-analytics-category="engagement" data-analytics-label="home_cv_pdf">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16" /></svg>
+        Download CV
+      </a>
+      <a href="/publications/" class="btn btn-outline" data-analytics-event="navigation_click" data-analytics-category="navigation" data-analytics-label="home_publications">Publications</a>
+      <a href={GITHUB_URL} target="_blank" rel="noopener" class="btn btn-outline" data-analytics-event="social_click" data-analytics-category="engagement" data-analytics-label="home_github">GitHub</a>
+      <a href="#contact" class="btn btn-ghost" data-analytics-event="navigation_click" data-analytics-category="navigation" data-analytics-label="home_contact">Contact</a>
     </div>
-    <dl class="mt-6 grid grid-cols-2 gap-4 border-y border-base-300 py-4 sm:grid-cols-4">
-      <div><dt class="text-sm text-base-content/70">Controllers compared</dt><dd class="font-semibold">4</dd></div>
-      <div><dt class="text-sm text-base-content/70">Nominal CARLA rate</dt><dd class="font-semibold">20 Hz</dd></div>
-      <div><dt class="text-sm text-base-content/70">Conference</dt><dd class="font-semibold">IEEE ITSC 2026</dd></div>
-      <div><dt class="text-sm text-base-content/70">Master’s distinction</dt><dd><a href="/news/#cybersecurity-masters-extraordinary-award" class="link link-primary font-semibold underline-offset-4">Extraordinary Award</a></dd></div>
-    </dl>
+
+    <div class="mt-8 flex flex-wrap gap-2" aria-label="Core skills">
+      {skills.map((skill) => <span class="badge badge-outline badge-lg">{skill}</span>)}
+    </div>
   </section>
 
   <section class="mb-12 border-t border-base-300 pt-8" aria-labelledby="latest-news">
@@ -99,7 +88,10 @@ const latestNews = news
 
     <div class="grid gap-4 md:grid-cols-2">
       {latestNews.map((item, index) => (
-        <article class="overflow-hidden rounded-xl border border-base-300 bg-base-100 transition-colors hover:border-primary/60 focus-within:border-primary">
+        <article class:list={[
+          "overflow-hidden rounded-xl border border-base-300 bg-base-100 transition-colors hover:border-primary/60 focus-within:border-primary",
+          index === 0 && "md:row-span-2",
+        ]}>
           <a
             href={item.href}
             aria-labelledby={`latest-news-title-${index}`}
@@ -109,16 +101,23 @@ const latestNews = news
             data-analytics-label={item.publicationSlug ?? item.slug ?? `${item.year}-${item.date}-${item.title}`}
           >
             {item.image && (
-              <img src={item.image} alt={item.imageAlt ?? ''} class="aspect-video w-full object-cover" loading="lazy" decoding="async" />
+              <img src={item.image} alt="" class:list={[
+                "w-full object-cover",
+                index === 0 ? "aspect-video" : "aspect-[16/7]",
+              ]} loading="lazy" decoding="async" />
             )}
             <div class="flex flex-1 flex-col p-5 sm:p-6">
               <p class="mb-2 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm font-medium text-base-content/70">
                 <span>{item.date} {item.year}</span>
+                {item.publicationVenue && <span class="text-primary"><span aria-hidden="true">· </span>{item.publicationVenue}</span>}
               </p>
-              <h3 id={`latest-news-title-${index}`} class="text-balance text-2xl font-bold leading-snug group-hover:text-primary group-focus-visible:text-primary">{item.title}</h3>
+              <h3 id={`latest-news-title-${index}`} class:list={[
+                "text-balance font-bold leading-snug group-hover:text-primary group-focus-visible:text-primary",
+                index === 0 ? "text-2xl" : "text-xl",
+              ]}>{item.title}</h3>
               <p class="mt-2 text-base-content/75">{item.summary}</p>
               <p class="mt-auto pt-4 text-sm font-semibold text-primary">
-                Read the update <span aria-hidden="true">→</span>
+                {item.publicationSlug ? 'Publication details' : 'Read the update'} <span aria-hidden="true">→</span>
               </p>
             </div>
           </a>

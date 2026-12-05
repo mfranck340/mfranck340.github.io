@@ -6,11 +6,10 @@ const activeClass = "bg-primary text-primary-content font-semibold hover:bg-prim
 const currentPath = `${Astro.url.pathname.replace(/\/+$/, '')}/`;
 const links = [
   { id: 'home', title: 'Home', href: '/' },
-  { id: 'work', title: 'Work', href: '/#selected-work' },
-  { id: 'publications', title: 'Research', href: '/publications/' },
-  { id: 'about', title: 'About', href: '/about/' },
   { id: 'cv', title: 'CV', href: '/cv/' },
-  { id: 'notes', title: 'Notes', href: '/notes/' },
+  { id: 'publications', title: 'Publications', href: '/publications/' },
+  { id: 'news', title: 'News & Updates', href: '/news/' },
+  { id: 'contact', title: 'Contact', href: '/#contact' },
 ];
 ---
 
@@ -21,7 +20,7 @@ const links = [
         <a
           class:list={[linkClass, id === sideBarActiveItemID && activeClass]}
           href={href}
-          aria-current={href === currentPath ? 'page' : id === sideBarActiveItemID ? 'location' : undefined}
+          aria-current={href === currentPath ? 'page' : undefined}
           data-analytics-event="navigation_click"
           data-analytics-category="navigation"
           data-analytics-label={id}
@@ -33,7 +32,7 @@ const links = [
 
 <style>
   .sidebar-menu-link:active {
-    background-color: var(--fallback-p, oklch(var(--p)));
-    color: var(--fallback-pc, oklch(var(--pc)));
+    background-color: hsl(var(--p) / 0.9);
+    color: hsl(var(--pc));
   }
 </style>

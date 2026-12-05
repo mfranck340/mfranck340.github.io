@@ -2,9 +2,8 @@
 // You can import this data from anywhere in your site by using the `import` keyword.
 
 export const SITE_TITLE = 'Franck Fierro';
-export const SITE_ROLE = 'Software & Research Engineer';
 export const SITE_DESCRIPTION =
-  'Franck Fierro is a software and research engineer working on real-time systems, AI and autonomous vehicles. Explore case studies, publications and technical notes.';
+  'Franck Fierro is a software engineer in Madrid building backend software, sensor data pipelines and machine learning for real-time and autonomous systems.';
 export const GENERATE_SLUG_FROM_TITLE = true
 export const TRANSITION_API = true
 

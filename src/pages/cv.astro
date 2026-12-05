@@ -1,118 +1,152 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import cv from '../data/cv.json';
-import { CONTACT_EMAIL, CV_PDF, GITHUB_URL, LINKEDIN_URL, SCHOLAR_URL } from '../config';
+import BaseLayout from "../layouts/BaseLayout.astro";
+import TimeLineElement from "../components/cv/TimeLine.astro";
+import { CV_PDF } from "../config";
+
+const highlights = [
+  { value: "2+ yrs", label: "Building software for real autonomous vehicles" },
+  { value: "4", label: "Publications (IEEE ITSC, IEEE IV, ROBOT, EDUEMER)" },
+  { value: "Top 1", label: "M.Sc. Cybersecurity, Extraordinary Award" },
+];
+
+const skills = [
+  { group: "Languages", items: ["Python", "C", "Java", "JavaScript / TypeScript", "SQL", "R"] },
+  { group: "ML & Data", items: ["PyTorch", "NumPy", "Pandas", "Deep learning", "Decision making & control"] },
+  { group: "Systems & Robotics", items: ["ROS / ROS 2", "Linux", "Sensor pipelines", "MQTT", "Raspberry Pi", "Arduino"] },
+  { group: "Backend & Data", items: ["PostgreSQL", "MySQL / MariaDB", "MongoDB", "Apache Tomcat", "React"] },
+  { group: "Cloud & Tooling", items: ["Azure", "Docker", "Git", "GitHub Actions", "Jira"] },
+  { group: "Security", items: ["Systems security", "Threat modelling", "IoT / digital twin security"] },
+];
+
+const experience = [
+  {
+    title: "Software & Research Engineer, Autonomous Driving",
+    subtitle: "Aug 2024 - Present / RobeSafe, University of Alcalá",
+    badge: "Engineering",
+    points: [
+      "Built an open-source, reproducible benchmark in CARLA of LQR, MPC, Adaptive MPC and DeePC for route tracking, measuring accuracy, comfort, robustness and per-step compute cost; first-author paper at IEEE ITSC 2026.",
+      "Co-authored a ROS 2 benchmark of odometry, localization and SLAM on a 1:10 racing car; EKF sensor fusion cut odometry error by over 90% (ROBOT 2026).",
+      "Designed and built a digital twin for railway infrastructure monitoring, from sensor data to visualisation (IEEE IV 2025).",
+      "Run live demos of the group's full autonomous driving stack on a real vehicle (European Researchers' Night 2025, AVAD 2024).",
+    ],
+  },
+  {
+    title: "Research Engineering Intern",
+    subtitle: "Apr 2024 - Jul 2024 / RobeSafe, University of Alcalá",
+    badge: "Internship",
+    points: ["Worked on perception and intelligent-vehicle software for the group's autonomous car."],
+  },
+  {
+    title: "Software Developer",
+    subtitle: "Jun 2023 - Sep 2023 / PLENUM, Madrid",
+    badge: "Software",
+    points: ["Software development in a professional engineering team."],
+  },
+];
+
+const education = [
+  {
+    title: "Ph.D. in Advanced Electronics and Intelligent Systems",
+    subtitle: "2025 - Present / University of Alcalá",
+    badge: "PhD",
+    description: "FPI fellowship. AI for control and decision making in autonomous driving.",
+  },
+  {
+    title: "M.Sc. in Cybersecurity",
+    subtitle: "2024 - 2025 / University of Alcalá",
+    badge: "M.Sc.",
+    description: "Extraordinary Award, top-ranked student of the cohort. Thesis on security for digital twins (9/10).",
+  },
+  {
+    title: "B.Sc. in Computer Science",
+    subtitle: "2019 - 2024 / University of Alcalá",
+    badge: "B.Sc.",
+    description: "Thesis on TurtleBot 4 navigation in Matlab-ROS 2, 10/10 with honours.",
+  },
+];
 ---
 
-<BaseLayout title="CV" description="Franck Fierro’s experience, projects, education and downloadable CV for software engineering and research in autonomous systems." sideBarActiveItemID="cv">
-  <article class="cv-content mb-12 mt-3 sm:mt-5">
-    <header class="flex flex-col items-start gap-5 border-b border-base-300 pb-7 sm:flex-row sm:justify-between">
+<BaseLayout
+  title="Software Engineer CV"
+  description="View or download Franck Fierro’s CV. Experience in backend engineering, sensor data pipelines and autonomous driving, with Python, ROS 2 and a background in cybersecurity."
+  sideBarActiveItemID="cv"
+>
+  <section class="mb-10 mt-5">
+    <div class="mb-8 flex flex-col gap-5 border-b border-base-300 pb-6 md:flex-row md:items-end md:justify-between">
       <div>
-        <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">{cv.name}</h1>
-        <p class="mt-2 text-xl font-semibold text-primary">{cv.role}</p>
-        <p class="mt-2 text-base-content/80">{cv.focus}</p>
-        <p class="mt-2 text-sm text-base-content/70">{cv.location}</p>
+        <p class="text-sm font-semibold uppercase tracking-wide text-primary">Curriculum Vitae</p>
+        <h1 class="mt-1 text-4xl font-bold">Software Engineer · Backend, Data &amp; ML for real-time systems</h1>
+        <p class="mt-3 max-w-3xl text-base-content/75">
+          I build reliable, data-heavy software that runs on real hardware: ML models, ROS pipelines and digital twins
+          for autonomous vehicles, with a security background.
+        </p>
       </div>
-      <a href={CV_PDF} download class="btn btn-primary shrink-0">Download CV (PDF)</a>
-    </header>
+      <a
+        href={CV_PDF}
+        download
+        class="btn btn-primary shrink-0"
+        data-analytics-event="cv_download"
+        data-analytics-category="engagement"
+        data-analytics-label="cv_pdf"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16" /></svg>
+        Download CV (PDF)
+      </a>
+    </div>
 
-    <section>
-      <h2>Professional summary</h2>
-      <p class="max-w-3xl leading-relaxed">{cv.summary}</p>
-    </section>
+    <div class="mb-10 grid gap-4 md:grid-cols-3">
+      {highlights.map((h) => (
+        <div class="rounded-lg border border-base-300 bg-base-100 p-5 shadow-sm">
+          <p class="text-3xl font-bold text-primary">{h.value}</p>
+          <p class="mt-1 text-sm text-base-content/70">{h.label}</p>
+        </div>
+      ))}
+    </div>
 
-    <section>
-      <h2>Technical skills</h2>
-      <dl class="grid gap-3 sm:grid-cols-3">
-        {cv.skills.map(({label, value}) => (
-          <div class="rounded-xl border border-base-300 bg-base-200/50 p-4">
-            <dt class="font-semibold text-base-content">{label}</dt>
-            <dd class="mt-1 text-sm">{value}</dd>
+    <div class="mb-5 flex items-center gap-3">
+      <h2 class="text-3xl font-bold">Skills</h2>
+      <span class="h-px flex-1 bg-base-300"></span>
+    </div>
+    <div class="mb-10 grid gap-4 md:grid-cols-2">
+      {skills.map((s) => (
+        <div class="rounded-lg border border-base-300 bg-base-100 p-5 shadow-sm">
+          <p class="mb-3 text-sm font-semibold uppercase tracking-wide text-base-content/60">{s.group}</p>
+          <div class="flex flex-wrap gap-2">
+            {s.items.map((i) => <span class="badge badge-outline">{i}</span>)}
           </div>
-        ))}
-      </dl>
-    </section>
+        </div>
+      ))}
+    </div>
 
-    <section>
-      <h2>Experience</h2>
-      <div class="divide-y divide-base-300">
-        {cv.experience.map((item) => (
-          <div class="py-4 first:pt-0 last:pb-0">
-            <h3 class="font-semibold text-base-content">{item.role}</h3>
-            <p class="mt-1 text-sm">{item.organization} <span aria-hidden="true">/</span> {item.dates}</p>
-            {item.details.length > 0 && (
-              <ul class="mt-2 max-w-3xl list-disc space-y-1 pl-5 leading-relaxed">
-                {item.details.map((detail) => <li>{detail}</li>)}
-              </ul>
-            )}
-          </div>
-        ))}
-      </div>
-    </section>
+    <div class="mb-5 flex items-center gap-3">
+      <h2 class="text-3xl font-bold">Experience</h2>
+      <span class="h-px flex-1 bg-base-300"></span>
+    </div>
+    <div class="mb-10">
+      {experience.map((item) => (
+        <TimeLineElement title={item.title} subtitle={item.subtitle} badge={item.badge}>
+          <ul class="list-disc space-y-1 pl-5">
+            {item.points.map((p) => <li>{p}</li>)}
+          </ul>
+        </TimeLineElement>
+      ))}
+    </div>
 
-    <section>
-      <h2>Selected projects</h2>
-      <ul class="grid gap-3 sm:grid-cols-2">
-        {cv.projects.map((project) => (
-          <li class="rounded-xl border border-base-300 p-4">
-            <a class="link link-primary font-semibold underline-offset-4" href={project.path}>{project.name}</a>
-            <p class="mt-2 text-sm">{project.summary}</p>
-          </li>
-        ))}
-      </ul>
-    </section>
+    <div class="mb-5 flex items-center gap-3">
+      <h2 class="text-3xl font-bold">Education</h2>
+      <span class="h-px flex-1 bg-base-300"></span>
+    </div>
+    <div class="mb-10">
+      {education.map((item) => (
+        <TimeLineElement title={item.title} subtitle={item.subtitle} badge={item.badge}>
+          {item.description}
+        </TimeLineElement>
+      ))}
+    </div>
 
-    <section>
-      <h2>Education</h2>
-      <p class="mb-3 text-sm">University of Alcalá</p>
-      <ul class="divide-y divide-base-300">
-        {cv.education.map((item) => (
-          <li class="py-3 first:pt-0 last:pb-0">
-            <h3 class="font-semibold text-base-content">{item.name}</h3>
-            <p class="mt-1 text-sm">{item.dates} <span aria-hidden="true">/</span> {item.summary}</p>
-          </li>
-        ))}
-      </ul>
-    </section>
-
-    <section>
-      <h2>Honours &amp; awards</h2>
-      <ul class="space-y-2">
-        {cv.awards.map((award) => (
-          <li>
-            {award.path ? <a class="link link-primary underline-offset-4" href={award.path}>{award.name}</a> : award.name}
-            <span aria-hidden="true"> · </span>{award.date}
-          </li>
-        ))}
-      </ul>
-    </section>
-
-    <section>
-      <h2>Selected publication</h2>
-      <p><a class="link link-primary underline-offset-4" href={cv.publication.path}>{cv.publication.label}</a></p>
-      <p class="mt-2 flex flex-wrap gap-4 text-sm">
-        <a class="link link-primary underline-offset-4" href="/publications/">Research and publications</a>
-        <a class="link link-primary underline-offset-4" href={SCHOLAR_URL}>Google Scholar</a>
-      </p>
-    </section>
-
-    <section>
-      <h2>Languages</h2>
-      <p>{cv.languages}</p>
-    </section>
-
-    <section>
-      <h2>Contact</h2>
-      <div class="flex flex-wrap gap-4">
-        <a class="link link-primary underline-offset-4" href={`mailto:${CONTACT_EMAIL}`}>Email</a>
-        <a class="link link-primary underline-offset-4" href={GITHUB_URL}>GitHub</a>
-        <a class="link link-primary underline-offset-4" href={LINKEDIN_URL}>LinkedIn</a>
-      </div>
-    </section>
-  </article>
+    <div class="rounded-lg border border-base-300 bg-base-200/70 p-6 text-center">
+      <p class="mb-3 text-base-content/75">Full list of papers and talks on the publications page.</p>
+      <a href="/publications/" class="btn btn-sm btn-outline">See publications</a>
+    </div>
+  </section>
 </BaseLayout>
-
-<style>
-  .cv-content section { margin-top: 2rem; color: var(--fallback-bc, oklch(var(--bc) / .8)); }
-  h2 { margin-bottom: .75rem; font-size: 1.5rem; font-weight: 700; color: var(--fallback-bc, oklch(var(--bc))); }
-</style>

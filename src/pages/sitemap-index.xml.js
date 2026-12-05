@@ -1,14 +1,10 @@
 import { publications } from "../content/publications";
-import { featuredWork } from "../content/work";
-import { notes } from "../content/notes";
 
 const staticPages = [
   "/",
   "/cv/",
-  "/about/",
   "/publications/",
   "/news/",
-  "/notes/",
 ];
 
 const formatUrl = (siteUrl, path) => new URL(path, siteUrl).href;
@@ -26,9 +22,7 @@ export async function GET(context) {
 
   const urls = [
     ...staticPages,
-    ...featuredWork.map((project) => `/work/${project.slug}/`),
     ...publications.map((publication) => `/publications/${publication.slug}/`),
-    ...notes.map((note) => `/notes/${note.slug}/`),
   ];
 
   const uniqueUrls = Array.from(new Set(urls.map((path) => formatUrl(siteUrl, path))));

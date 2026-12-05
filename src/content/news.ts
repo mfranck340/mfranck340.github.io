@@ -21,7 +21,6 @@ type NewsItem = {
   publicationVenue?: string;
   milestoneType?: string;
   image?: string;
-  imageAlt?: string;
   imagePosition?: string;
   eventLayout?: 'wide-image';
   link?: string;
@@ -39,7 +38,6 @@ export const news: { year: number; items: NewsItem[] }[] = [
         slug: 'robot-2026-barcelona',
         eventLayout: 'wide-image',
         image: eventPhoto('robot-2026'),
-        imageAlt: 'RobeSafe at the ROBOT 2026 conference in Barcelona.',
         date: 'November',
         title: 'Attended ROBOT 2026 in Barcelona',
         homeTitle: 'ROBOT 2026 in Barcelona',
@@ -64,7 +62,6 @@ export const news: { year: number; items: NewsItem[] }[] = [
         slug: 'ieee-itsc-2026-naples',
         eventLayout: 'wide-image',
         image: eventPhoto('itsc-2026'),
-        imageAlt: 'Franck Fierro at the IEEE ITSC 2026 conference in Naples.',
         date: 'September',
         title: 'Attended IEEE ITSC 2026 in Naples',
         homeTitle: 'IEEE ITSC 2026 in Naples',
@@ -113,7 +110,6 @@ export const news: { year: number; items: NewsItem[] }[] = [
         title: 'Master’s Graduation Ceremony',
         description: 'Attended the graduation ceremony for the Master’s Degree in Cybersecurity at the University of Alcalá, where I received the Extraordinary Award as the top-ranked student of my cohort.',
         image: '/news/masters-graduation-2026.jpg',
-        imageAlt: 'Franck Fierro at the University of Alcalá master’s graduation ceremony.',
         link: 'https://www.linkedin.com/feed/update/urn:li:activity:7458069977082888192/',
         icon: linkIcon,
       },
@@ -146,7 +142,6 @@ export const news: { year: number; items: NewsItem[] }[] = [
         description: 'Attended the Eighth Iberian Robotics Conference – ROBOT 2025, accompanying the presentation of the work <strong>“Low-cost Driver Monitoring System Using Deep Learning”</strong> by Marco Fernández Pérez.',
         link: 'https://www.linkedin.com/posts/miguel-antunes-garcia_this-month-i-attended-the-eight-iberian-activity-7400504511750086656-wsfr?utm_source=share&utm_medium=member_desktop&rcm=ACoAACvfGnkBaSwU-q8MIaBbp7wG4zBRpbyS5bY',
         image: '/news/robot25.jpeg',
-        imageAlt: 'Attendees at the ROBOT 2025 conference.',
         icon: linkIcon,
       },
       {
@@ -165,7 +160,8 @@ export const news: { year: number; items: NewsItem[] }[] = [
         date: 'September',
         title: 'RobeSafe Autonomous Driving Demo',
         description: 'We showcased our autonomous driving stack at the University of Alcalá during the European Researchers Night.',
-        eventLayout: 'wide-image',
+        image: 'https://media.licdn.com/dms/image/v2/D4D22AQHpgbG5wjX_sA/feedshare-shrink_1280/B4DZmuTiZMGkAs-/0/1759565985604?e=1780531200&v=beta&t=YTd5KFSOFrjYW73rNU2KESrUK--8mMyZ5xF0DFHNvXU',
+        imagePosition: 'bottom',
         link: 'https://www.linkedin.com/posts/robesafe-research-group_europeanresearchersnight-nocheeuropeadelosinvestigadores-activity-7380154657915944960-GWLr?utm_source=share&utm_medium=member_desktop&rcm=ACoAACvfGnkBaSwU-q8MIaBbp7wG4zBRpbyS5bY',
         icon: linkIcon,
       },
@@ -192,7 +188,6 @@ export const news: { year: number; items: NewsItem[] }[] = [
         title: 'Poster Presentation at IEEE IV 2025',
         description: 'Presented our work on the design and development of a digital twin for monitoring railway infrastructure during a poster session at the 2025 IEEE Intelligent Vehicles Symposium (IV 2025).',
         image: '/news/iv25.jpeg',
-        imageAlt: 'Railway digital twin poster presentation at IEEE IV 2025.',
       }
     ],
   },
@@ -205,7 +200,6 @@ export const news: { year: number; items: NewsItem[] }[] = [
         title: 'RobeSafe Autonomous Driving Demo – AVAD Project',
         description: 'Participated in a public outreach event showcasing an autonomous vehicle developed by the RobeSafe Research Group at the University of Alcalá. The demo presented a real vehicle equipped with onboard sensors for autonomous driving applications.',
         image: '/news/avad-demo-2024.jpg',
-        imageAlt: 'RobeSafe’s experimental vehicle on display at the AVAD outreach event.',
         imagePosition: 'center',
         eventLayout: 'wide-image',
         link: 'https://cultura.uah.es/es/evento/Coche-autonomo.-Proyecto-AVAD/',
