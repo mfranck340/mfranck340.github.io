@@ -28,33 +28,7 @@ pnpm run dev
 
 ## Analytics
 
-This project includes optional support for Google Analytics 4.
-
-For local development, create a `.env` file in the project root and add your GA4 Measurement ID:
-
-```bash
-PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXXXXX
-```
-
-For the GitHub Pages deployment, add the same value as a repository variable:
-
-1. Go to `Settings` -> `Secrets and variables` -> `Actions` -> `Variables`.
-2. Create `PUBLIC_GA_MEASUREMENT_ID` with your GA4 Measurement ID.
-
-If the variable is present, the site loads the Google tag on every page and tracks page views automatically. Without the variable, analytics stays disabled.
-
-You can also track custom clicks by adding data attributes to links or buttons:
-
-```html
-<a
-  href="https://example.com"
-  data-analytics-event="portfolio_cta_click"
-  data-analytics-category="engagement"
-  data-analytics-label="homepage-demo-link"
->
-  Demo
-</a>
-```
+GitHub Pages builds without Google Analytics. For local analytics development, the optional measurement ID can be set using `.env.example`.
 
 ## Project Structure
 
@@ -285,16 +259,11 @@ You can choose among 30 themes available or create your custom theme. See themes
 
 ## Sitemap
 
-The Sitemap is generated automatically when you build your website in the root of the domain. Please update the `robots.txt` file in the public folder with your site name URL for the Sitemap.
+Astro generates `/sitemap-index.xml` from the portfolio and publication routes. The public `robots.txt` references this sitemap.
 
 ## Deploy
 
-You can deploy your site on your favourite static hosting service such as Vercel, Netlify, GitHub Pages, etc.
-
-The configuration for the deployment varies depending on the platform where you are going to do it. See the [official Astro information](https://docs.astro.build/en/guides/deploy/) to deploy your website.
-
-> **⚠️ CAUTION** </br>
-> The Blog pagination of this template is implemented using dynamic route parameters in its filename and for now this format is incompatible with SSR deploy configs, so please use the default static deploy options for your deployments.
+The [GitHub Pages workflow](.github/workflows/deploy.yml) builds this static site on pushes to `main`. To verify the production output locally, run `pnpm install --frozen-lockfile`, `pnpm run build` and `pnpm run preview`.
 
 ## Contributing
 
