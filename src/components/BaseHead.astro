@@ -8,13 +8,18 @@ export interface Props {
 	title: string;
 	description: string;
 	image?: string;
+	imageAlt?: string;
 	ogType?: string;
+	noindex?: boolean;
 }
 
-const { title, description, image = '/profile.webp', ogType = 'website' } = Astro.props;
-const pageTitle = title === SITE_TITLE ? title : `${title} | ${SITE_TITLE}`;
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
-const socialImageUrl = new URL(image, Astro.site ?? Astro.url.origin);
+const { title, description, image, imageAlt, ogType = 'website', noindex = false } = Astro.props;
+const pageTitle = title === SITE_TITLE || Astro.url.pathname === '/' ? title : `${title} | ${SITE_TITLE}`;
+const site = Astro.site ?? Astro.url.origin;
+const canonicalPath = `${Astro.url.pathname.replace(/\/+$/, '')}/`;
+const canonicalUrl = new URL(canonicalPath, site);
+const socialImageUrl = new URL(image ?? '/social-image.jpg', site);
+const socialImageAlt = imageAlt ?? (!image ? 'Franck Fierro, Software & Research Engineer' : undefined);
 ---
 
 <!-- Global Metadata -->
@@ -25,9 +30,8 @@ const socialImageUrl = new URL(image, Astro.site ?? Astro.url.origin);
 
 <!-- Primary Meta Tags -->
 <title>{pageTitle}</title>
-<meta name="title" content={pageTitle} />
 <meta name="description" content={description} />
-<link rel="canonical" href={canonicalUrl} />
+{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalUrl} />}
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content={ogType} />
@@ -35,10 +39,9 @@ const socialImageUrl = new URL(image, Astro.site ?? Astro.url.origin);
 <meta property="og:title" content={pageTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={socialImageUrl} />
+{!image && <><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /></>}
+<meta property="og:site_name" content={SITE_TITLE} />
+{socialImageAlt && <meta property="og:image:alt" content={socialImageAlt} />}
 
 <!-- Twitter -->
-<meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:url" content={canonicalUrl} />
-<meta property="twitter:title" content={pageTitle} />
-<meta property="twitter:description" content={description} />
-<meta property="twitter:image" content={socialImageUrl} />
+<meta name="twitter:card" content="summary_large_image" />

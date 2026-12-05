@@ -1,16 +1,14 @@
-import { getCollection } from "astro:content";
-import createSlug from "../lib/createSlug";
 import { publications } from "../content/publications";
+import { featuredWork } from "../content/work";
+import { notes } from "../content/notes";
 
 const staticPages = [
   "/",
-  "/blog/",
   "/cv/",
-  "/news/",
-  "/projects/",
+  "/about/",
   "/publications/",
-  "/services/",
-  "/store/",
+  "/news/",
+  "/notes/",
 ];
 
 const formatUrl = (siteUrl, path) => new URL(path, siteUrl).href;
@@ -25,14 +23,12 @@ const escapeXml = (value) =>
 
 export async function GET(context) {
   const siteUrl = context.site?.href ?? "https://mfranck340.github.io/";
-  const blog = await getCollection("blog");
-  const store = await getCollection("store");
 
   const urls = [
     ...staticPages,
-    ...blog.map((post) => `/blog/${createSlug(post.data.title, post.slug)}/`),
-    ...store.map((item) => `/store/${item.slug}/`),
+    ...featuredWork.map((project) => `/work/${project.slug}/`),
     ...publications.map((publication) => `/publications/${publication.slug}/`),
+    ...notes.map((note) => `/notes/${note.slug}/`),
   ];
 
   const uniqueUrls = Array.from(new Set(urls.map((path) => formatUrl(siteUrl, path))));

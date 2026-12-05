@@ -3,28 +3,37 @@ const { sideBarActiveItemID } = Astro.props;
 const linkClass =
   "sidebar-menu-link py-3 text-base transition-colors duration-150 hover:bg-base-300/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary";
 const activeClass = "bg-primary text-primary-content font-semibold hover:bg-primary";
-const getLinkClass = (itemID: string) =>
-  itemID === sideBarActiveItemID ? `${linkClass} ${activeClass}` : linkClass;
+const currentPath = `${Astro.url.pathname.replace(/\/+$/, '')}/`;
+const links = [
+  { id: 'home', title: 'Home', href: '/' },
+  { id: 'work', title: 'Work', href: '/#selected-work' },
+  { id: 'publications', title: 'Research', href: '/publications/' },
+  { id: 'about', title: 'About', href: '/about/' },
+  { id: 'cv', title: 'CV', href: '/cv/' },
+  { id: 'notes', title: 'Notes', href: '/notes/' },
+];
 ---
 
-<ul class="menu grow shrink menu-md overflow-y-auto relative z-10">
-    <li><a class={getLinkClass("home")} id="home" href="/" data-analytics-event="navigation_click" data-analytics-category="navigation" data-analytics-label="home">Home</a></li>
-    <li><a class={getLinkClass("news")} id="news" href="/news" data-analytics-event="navigation_click" data-analytics-category="navigation" data-analytics-label="news">News & Updates</a></li>
-    <li><a class={getLinkClass("publications")} id="publications" href="/publications" data-analytics-event="navigation_click" data-analytics-category="navigation" data-analytics-label="publications">Publications</a></li>
-    <li><a class={getLinkClass("cv")} id="cv" href="/cv" data-analytics-event="navigation_click" data-analytics-category="navigation" data-analytics-label="cv">CV</a></li>
-    <!-- <li>
+<nav aria-label="Main navigation" class="relative z-10 grow overflow-y-auto">
+  <ul class="menu menu-md w-full">
+    {links.map(({ id, title, href }) => (
+      <li>
         <a
-            class="py-3 text-base"
-            href="mailto:contact.manuelernestog@gmail.com"
-            target="_blank"
-            referrerpolicy="no-referrer-when-downgrade">Contact</a
-        >
-    </li> -->
-</ul>
+          class:list={[linkClass, id === sideBarActiveItemID && activeClass]}
+          href={href}
+          aria-current={href === currentPath ? 'page' : id === sideBarActiveItemID ? 'location' : undefined}
+          data-analytics-event="navigation_click"
+          data-analytics-category="navigation"
+          data-analytics-label={id}
+        >{title}</a>
+      </li>
+    ))}
+  </ul>
+</nav>
 
 <style>
   .sidebar-menu-link:active {
-    background-color: hsl(var(--p) / 0.9);
-    color: hsl(var(--pc));
+    background-color: var(--fallback-p, oklch(var(--p)));
+    color: var(--fallback-pc, oklch(var(--pc)));
   }
 </style>

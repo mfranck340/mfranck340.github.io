@@ -1,0 +1,80 @@
+{
+  "name": "Franck Fierro",
+  "role": "Software & Research Engineer",
+  "focus": "Real-time systems · AI · Autonomous systems",
+  "location": "Madrid, Spain",
+  "summary": "Software and research engineer working on real-time systems, AI and autonomous vehicles. I build and evaluate research software, benchmark controllers and make experiments reproducible with Python, Linux and Docker. I am pursuing a PhD at the University of Alcalá and hold an MSc in Cybersecurity with the Extraordinary Master’s Degree Award.",
+  "skills": [
+    { "label": "Languages", "value": "Python, JavaScript, C" },
+    { "label": "Robotics and data", "value": "ROS 2, CARLA, NumPy, pandas, MATLAB, MQTT" },
+    { "label": "Engineering tools", "value": "Linux, Docker, Git, GitHub Actions" }
+  ],
+  "experience": [
+    {
+      "role": "Software & Research Engineer, Autonomous Driving",
+      "organization": "RobeSafe · University of Alcalá",
+      "dates": "Aug 2024 – Present",
+      "details": [
+        "Built an open CARLA benchmark for four route-tracking controllers with colleagues at RobeSafe. Measured tracking and compute trade-offs and presented the first-author work at IEEE ITSC 2026.",
+        "Co-authored a ROS 2 localization and mapping benchmark for a 1:10 race car (ROBOT 2026) and a railway monitoring digital twin (IEEE IV 2025)."
+      ]
+    },
+    {
+      "role": "Research Engineering Intern",
+      "organization": "RobeSafe · University of Alcalá",
+      "dates": "Apr 2024 – Jul 2024",
+      "details": ["Worked on perception and intelligent-vehicle software for the group’s experimental vehicle."]
+    },
+    {
+      "role": "Software Developer",
+      "organization": "PLENUM · Madrid",
+      "dates": "Jun 2023 – Sep 2023",
+      "details": []
+    }
+  ],
+  "projects": [
+    {
+      "name": "Route Tracking Benchmark",
+      "path": "/work/route-tracking-benchmark/",
+      "summary": "Four controllers, public route logs and a reproducible Docker validation workflow."
+    },
+    {
+      "name": "commit-city",
+      "path": "/work/commit-city/",
+      "summary": "A CLI and GitHub Action that render a deterministic, animated SVG from contribution history."
+    }
+  ],
+  "education": [
+    {
+      "name": "PhD in Advanced Electronics and Intelligent Systems",
+      "dates": "2025 – Present",
+      "summary": "Doctoral research on AI for decision-making and control in autonomous driving."
+    },
+    {
+      "name": "MSc in Cybersecurity",
+      "dates": "2024 – 2025",
+      "summary": "Thesis on digital twin security. Ranked first in the cohort."
+    },
+    {
+      "name": "Grado en Ingeniería Informática",
+      "dates": "2019 – 2024",
+      "summary": "Thesis on TurtleBot 4 navigation with MATLAB and ROS 2."
+    }
+  ],
+  "awards": [
+    {
+      "name": "Extraordinary Master’s Degree Award",
+      "date": "2026",
+      "path": "/news/#cybersecurity-masters-extraordinary-award"
+    },
+    {
+      "name": "FPI doctoral fellowship",
+      "date": "2026"
+    }
+  ],
+  "publication": {
+    "label": "Route-tracking control benchmark · IEEE ITSC 2026",
+    "path": "/publications/model-based-to-data-driven-route-tracking-itsc2026/"
+  },
+  "languages": "Spanish (native) · English"
+}

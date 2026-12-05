@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { publications } from "../../content/publications";
+import { SCHOLAR_URL } from "../../config";
 
 export function getStaticPaths() {
   return publications.map((publication) => ({
@@ -10,59 +11,72 @@ export function getStaticPaths() {
 }
 
 const { publication } = Astro.props;
+const readingLinks = [publication.original ?? publication.conferenceReference, ...(publication.resources ?? [])];
 ---
 
 <BaseLayout
   title={publication.title}
   description={publication.summary}
-  image={publication.image}
+  image={publication.figures[0].src}
+  imageAlt={publication.figures[0].alt}
   sideBarActiveItemID="publications"
   ogType="article"
 >
-  <article class="mb-10 mt-5">
-    <a href="/publications" class="mb-6 inline-block text-sm font-semibold text-primary hover:text-accent">
-      Back to publications
+  <article class="mb-12 mt-3 sm:mt-5">
+    <a href="/publications/" class="link link-primary mb-6 inline-block text-sm font-semibold underline-offset-4">
+      <span aria-hidden="true">← </span>Research
     </a>
 
-    <div class="mb-8 overflow-hidden rounded-lg border border-base-300 bg-base-100 shadow-sm">
-      <img src={publication.image} alt="" class="h-64 w-full object-cover" />
-    </div>
+    <header class="border-b border-base-300 pb-7">
+      <p class="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-semibold text-primary">
+        <span>{publication.type}</span>
+        <span aria-hidden="true">·</span>
+        <span>{publication.year}</span>
+      </p>
+      <h1 lang={publication.titleLanguage} class="mb-4 text-balance text-3xl font-bold leading-tight sm:text-4xl">{publication.title}</h1>
+      <p class="text-base-content/80">{publication.authors.join(", ")}</p>
+      <p class="mt-2 text-sm text-base-content/70">
+        {publication.venue}{publication.pages && <> <span aria-hidden="true">· </span>{publication.pages}</>}
+      </p>
+    </header>
 
-    <div class="mb-6 flex flex-wrap items-center gap-2 text-sm font-semibold text-base-content/60">
-      <span>{publication.year}</span>
-      <span aria-hidden="true">/</span>
-      <span>{publication.type}</span>
-      <span aria-hidden="true">/</span>
-      <span>{publication.venue}</span>
-    </div>
-
-    <h1 class="mb-4 text-4xl font-bold leading-tight">{publication.title}</h1>
-
-    <p class="mb-6 text-base-content/70">{publication.authors.join(", ")}</p>
-
-    <div class="mb-8 flex flex-wrap gap-2">
-      {publication.links.map((link) => (
-        <a
-          href={link.url}
-          target="_blank"
-          class="btn btn-sm btn-outline"
-          data-analytics-event="publication_link_click"
-          data-analytics-category="research"
-          data-analytics-label={`${publication.slug}:${link.label}`}
-        >
-          {link.label}
-        </a>
-      ))}
-    </div>
-
-    <section class="mb-8">
+    <section class="my-8 max-w-prose">
       <h2 class="mb-3 text-2xl font-bold">Summary</h2>
-      <p class="text-lg leading-relaxed text-base-content/80">{publication.summary}</p>
+      <div class="space-y-3 text-lg leading-relaxed text-base-content/80">
+        {publication.overview.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
     </section>
 
-    <section>
-      <h2 class="mb-3 text-2xl font-bold">About This Paper</h2>
-      <p class="leading-relaxed text-base-content/80">{publication.abstract}</p>
+    <section class="mb-8" aria-labelledby="publication-figures">
+      <h2 id="publication-figures" class="mb-4 text-2xl font-bold">Supplementary images</h2>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {publication.figures.map((figure) => (
+          <figure class="overflow-hidden rounded-xl border border-base-300 bg-base-100">
+            <a href={figure.src} target="_blank" rel="noopener" class="block bg-base-200 focus-visible:outline focus-visible:-outline-offset-2 focus-visible:outline-primary">
+              <img src={figure.src} alt={figure.alt} width={figure.width} height={figure.height} class="aspect-video w-full object-contain" loading="lazy" decoding="async" />
+            </a>
+            <figcaption class="p-4 text-sm leading-relaxed text-base-content/75">{figure.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <section class="rounded-xl border border-base-300 bg-base-200/65 p-5 sm:p-6">
+      <h2 class="mb-3 text-2xl font-bold">{publication.original ? 'Original publication' : 'Conference reference'}</h2>
+      <div class="flex flex-wrap gap-3">
+        {readingLinks.map((link, index) => link && (
+          <a
+            href={link.url}
+            target="_blank"
+            rel="noopener"
+            class:list={["btn h-auto min-h-12 whitespace-normal py-2 text-center", index === 0 ? "btn-primary" : "btn-outline"]}
+            data-analytics-event="publication_link_click"
+            data-analytics-category="research"
+            data-analytics-label={`${publication.slug}:${link.label}`}
+          >{link.label} <span aria-hidden="true">↗</span></a>
+        ))}
+        {!publication.original && <a class="btn btn-outline" href={SCHOLAR_URL}>Google Scholar</a>}
+      </div>
     </section>
   </article>
 </BaseLayout>

@@ -1,119 +1,118 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import TimeLineElement from "../components/cv/TimeLine.astro";
-
-const education = [
-  {
-    title: "PhD student in Advanced Electronics and Intelligent Systems",
-    subtitle: "2025 - Present / University of Alcalá, Spain",
-    badge: "PhD",
-    description:
-      "Research focused on artificial intelligence, decision making, and control for autonomous driving systems.",
-  },
-  {
-    title: "M.Sc. in Cybersecurity",
-    subtitle: "2024 - 2025 / University of Alcalá, Spain",
-    badge: "M.Sc.",
-    description:
-      "Graduated with the Extraordinary Award as the top-ranked student of the cohort, with graduate training in cybersecurity, systems security, and secure software-oriented engineering.",
-  },
-  {
-    title: "B.Sc. in Computer Science",
-    subtitle: "2019 - 2024 / University of Alcalá, Spain",
-    badge: "B.Sc.",
-    description:
-      "Graduated in Computer Science, receiving honors distinction for the Bachelor's thesis.",
-  },
-];
-
-const experience = [
-  {
-    title: "Research Staff",
-    subtitle: "August 2024 - Present / Department of Electronics, University of Alcalá",
-    badge: "Research",
-    description:
-      "Research staff member at RobeSafe Research Group, working on AI-based autonomous driving topics.",
-  },
-  {
-    title: "Research Intern",
-    subtitle: "April 2024 - July 2024 / RobeSafe, University of Alcalá",
-    badge: "Internship",
-    description:
-      "Research internship in autonomous driving, perception, and intelligent vehicle systems.",
-  },
-  {
-    title: "Software Developer",
-    subtitle: "June 2023 - September 2023 / PLENUM, Madrid, Spain",
-    badge: "Software",
-    description:
-      "Software development experience in a professional engineering environment.",
-  },
-];
-
+import BaseLayout from '../layouts/BaseLayout.astro';
+import cv from '../data/cv.json';
+import { CONTACT_EMAIL, CV_PDF, GITHUB_URL, LINKEDIN_URL, SCHOLAR_URL } from '../config';
 ---
 
-<BaseLayout title="Resume" sideBarActiveItemID="cv">
-  <section class="mb-10 mt-5">
-    <div class="mb-8 border-b border-base-300 pb-6">
-      <p class="text-sm font-semibold uppercase tracking-wide text-primary">Curriculum Vitae</p>
-      <h1 class="mt-1 text-4xl font-bold">Academic & Research Profile</h1>
-      <p class="mt-3 max-w-3xl text-base-content/75">
-        PhD student working on artificial intelligence for control and decision making in autonomous driving.
+<BaseLayout title="CV" description="Franck Fierro’s experience, projects, education and downloadable CV for software engineering and research in autonomous systems." sideBarActiveItemID="cv">
+  <article class="cv-content mb-12 mt-3 sm:mt-5">
+    <header class="flex flex-col items-start gap-5 border-b border-base-300 pb-7 sm:flex-row sm:justify-between">
+      <div>
+        <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">{cv.name}</h1>
+        <p class="mt-2 text-xl font-semibold text-primary">{cv.role}</p>
+        <p class="mt-2 text-base-content/80">{cv.focus}</p>
+        <p class="mt-2 text-sm text-base-content/70">{cv.location}</p>
+      </div>
+      <a href={CV_PDF} download class="btn btn-primary shrink-0">Download CV (PDF)</a>
+    </header>
+
+    <section>
+      <h2>Professional summary</h2>
+      <p class="max-w-3xl leading-relaxed">{cv.summary}</p>
+    </section>
+
+    <section>
+      <h2>Technical skills</h2>
+      <dl class="grid gap-3 sm:grid-cols-3">
+        {cv.skills.map(({label, value}) => (
+          <div class="rounded-xl border border-base-300 bg-base-200/50 p-4">
+            <dt class="font-semibold text-base-content">{label}</dt>
+            <dd class="mt-1 text-sm">{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+      <div class="divide-y divide-base-300">
+        {cv.experience.map((item) => (
+          <div class="py-4 first:pt-0 last:pb-0">
+            <h3 class="font-semibold text-base-content">{item.role}</h3>
+            <p class="mt-1 text-sm">{item.organization} <span aria-hidden="true">/</span> {item.dates}</p>
+            {item.details.length > 0 && (
+              <ul class="mt-2 max-w-3xl list-disc space-y-1 pl-5 leading-relaxed">
+                {item.details.map((detail) => <li>{detail}</li>)}
+              </ul>
+            )}
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section>
+      <h2>Selected projects</h2>
+      <ul class="grid gap-3 sm:grid-cols-2">
+        {cv.projects.map((project) => (
+          <li class="rounded-xl border border-base-300 p-4">
+            <a class="link link-primary font-semibold underline-offset-4" href={project.path}>{project.name}</a>
+            <p class="mt-2 text-sm">{project.summary}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <p class="mb-3 text-sm">University of Alcalá</p>
+      <ul class="divide-y divide-base-300">
+        {cv.education.map((item) => (
+          <li class="py-3 first:pt-0 last:pb-0">
+            <h3 class="font-semibold text-base-content">{item.name}</h3>
+            <p class="mt-1 text-sm">{item.dates} <span aria-hidden="true">/</span> {item.summary}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section>
+      <h2>Honours &amp; awards</h2>
+      <ul class="space-y-2">
+        {cv.awards.map((award) => (
+          <li>
+            {award.path ? <a class="link link-primary underline-offset-4" href={award.path}>{award.name}</a> : award.name}
+            <span aria-hidden="true"> · </span>{award.date}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section>
+      <h2>Selected publication</h2>
+      <p><a class="link link-primary underline-offset-4" href={cv.publication.path}>{cv.publication.label}</a></p>
+      <p class="mt-2 flex flex-wrap gap-4 text-sm">
+        <a class="link link-primary underline-offset-4" href="/publications/">Research and publications</a>
+        <a class="link link-primary underline-offset-4" href={SCHOLAR_URL}>Google Scholar</a>
       </p>
-    </div>
+    </section>
 
-    <div class="mb-10 grid gap-4 md:grid-cols-3">
-      <div class="rounded-lg border border-base-300 bg-base-100 p-5 shadow-sm">
-        <p class="text-sm font-semibold uppercase tracking-wide text-base-content/60">Current Role</p>
-        <p class="mt-2 text-xl font-bold">Research Staff</p>
-        <p class="mt-1 text-sm text-base-content/70">RobeSafe Research Group</p>
+    <section>
+      <h2>Languages</h2>
+      <p>{cv.languages}</p>
+    </section>
+
+    <section>
+      <h2>Contact</h2>
+      <div class="flex flex-wrap gap-4">
+        <a class="link link-primary underline-offset-4" href={`mailto:${CONTACT_EMAIL}`}>Email</a>
+        <a class="link link-primary underline-offset-4" href={GITHUB_URL}>GitHub</a>
+        <a class="link link-primary underline-offset-4" href={LINKEDIN_URL}>LinkedIn</a>
       </div>
-      <div class="rounded-lg border border-base-300 bg-base-100 p-5 shadow-sm">
-        <p class="text-sm font-semibold uppercase tracking-wide text-base-content/60">Institution</p>
-        <p class="mt-2 text-xl font-bold">University of Alcalá</p>
-        <p class="mt-1 text-sm text-base-content/70">Department of Electronics</p>
-      </div>
-      <div class="rounded-lg border border-base-300 bg-base-100 p-5 shadow-sm">
-        <p class="text-sm font-semibold uppercase tracking-wide text-base-content/60">Focus</p>
-        <p class="mt-2 text-xl font-bold">Autonomous Driving</p>
-        <p class="mt-1 text-sm text-base-content/70">AI, control, and decision making</p>
-      </div>
-    </div>
-
-    <div class="mb-10 rounded-lg border border-base-300 bg-base-100 p-6 shadow-sm">
-      <h2 class="mb-3 text-2xl font-bold">Profile</h2>
-      <p class="leading-relaxed text-base-content/75">
-        I am a PhD student at the University of Alcalá and a research staff member in the RobeSafe Research Group.
-        My work focuses on artificial intelligence, vehicle motion, and self-driving vehicle architectures, with a
-        special interest in decision making and control for autonomous driving.
-      </p>
-    </div>
-
-    <div class="mb-5 flex items-center gap-3">
-      <h2 class="text-3xl font-bold">Experience</h2>
-      <span class="h-px flex-1 bg-base-300"></span>
-    </div>
-
-    <div class="mb-10">
-      {experience.map((item) => (
-        <TimeLineElement title={item.title} subtitle={item.subtitle} badge={item.badge}>
-          {item.description}
-        </TimeLineElement>
-      ))}
-    </div>
-
-    <div class="mb-5 flex items-center gap-3">
-      <h2 class="text-3xl font-bold">Education</h2>
-      <span class="h-px flex-1 bg-base-300"></span>
-    </div>
-
-    <div class="mb-10">
-      {education.map((item) => (
-        <TimeLineElement title={item.title} subtitle={item.subtitle} badge={item.badge}>
-          {item.description}
-        </TimeLineElement>
-      ))}
-    </div>
-
-  </section>
+    </section>
+  </article>
 </BaseLayout>
+
+<style>
+  .cv-content section { margin-top: 2rem; color: var(--fallback-bc, oklch(var(--bc) / .8)); }
+  h2 { margin-bottom: .75rem; font-size: 1.5rem; font-weight: 700; color: var(--fallback-bc, oklch(var(--bc))); }
+</style>

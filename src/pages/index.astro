@@ -1,87 +1,141 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { news } from '../content/news';
+import { featuredWork } from '../content/work';
+import { CONTACT_EMAIL, LINKEDIN_URL, GITHUB_URL, SCHOLAR_URL, ORCID_URL, CV_PDF, SITE_TITLE, SITE_ROLE, SITE_DESCRIPTION } from '../config';
 
-// const posts = (await getCollection("blog")).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-// const last_posts = posts.slice(0, 3);
+const homeUrl = new URL('/', Astro.site ?? Astro.url.origin);
+const websiteId = new URL('#website', homeUrl).href;
+const profile = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': websiteId,
+      name: SITE_TITLE,
+      url: homeUrl.href,
+    },
+    {
+      '@type': 'ProfilePage',
+      url: homeUrl.href,
+      isPartOf: { '@id': websiteId },
+      mainEntity: {
+        '@type': 'Person',
+        '@id': new URL('#franck-fierro', homeUrl).href,
+        name: SITE_TITLE,
+        url: homeUrl.href,
+        description: SITE_DESCRIPTION,
+        jobTitle: SITE_ROLE,
+        image: new URL('/profile.webp', homeUrl).href,
+        sameAs: [GITHUB_URL, LINKEDIN_URL, SCHOLAR_URL, ORCID_URL],
+      },
+    },
+  ],
+};
+
 const latestNews = news
   .flatMap((yearGroup) => yearGroup.items.map((item) => ({ ...item, year: yearGroup.year })))
-  .slice(0, 2);
+  .filter((item) => item.cardType === 'event')
+  .slice(0, 2)
+  .map((item) => ({
+    ...item,
+    title: item.homeTitle ?? item.title,
+    summary: item.homeSummary ?? item.description.replace(/<[^>]*>/g, ''),
+    href: `/news/#${item.slug ?? `news-year-${item.year}`}`,
+  }));
 ---
 
-
-
-<BaseLayout sideBarActiveItemID="home">
-  <div class="pb-12 mt-5">
-    <div class="text-5xl font-bold">I'm Franck Fierro</div>
-    <div class="text-3xl py-3 font-bold">PhD student in AI for Control and Decision Making in Autonomous Driving </div>
-    <div class="py-2">
-      <p class="text-lg">
-        Hey there 👋 My name is Franck Fierro. 
-        I obtained a BSc in <b>Computer Science</b> in 2024 and a MSc in <b>Cybersecurity</b> in 2025, both from the 
-        <a href="https://www.uah.es/es/" style="color: #4f46e5; text-decoration: none;" data-analytics-event="profile_link_click" data-analytics-category="engagement" data-analytics-label="uah">University of Alcalá (UAH)</a>.
-        Currently I am a PhD student at UAH focused on <b>Decision Making and Control</b>,
-        as a member of the research staff in the <a href="https://www.linkedin.com/company/robesafe-research-group/" style="color: #4f46e5; text-decoration: none;" data-analytics-event="profile_link_click" data-analytics-category="engagement" data-analytics-label="robesafe_group">RobeSafe Research Group</a>, 
-        in the Electronics Department.
-        My research interests cover Artificial Intelligence, Vehicle Motion and Self-Driving Vehicle Architectures.
-      </p>
+<BaseLayout title={`${SITE_TITLE} | ${SITE_ROLE}`} sideBarActiveItemID="home">
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(profile).replace(/</g, '\\u003c')} />
+  <section class="portfolio-intro pb-9 pt-3 sm:pb-12 sm:pt-8" aria-labelledby="home-title">
+    <h1 id="home-title" class="text-xl font-semibold text-base-content sm:text-2xl">Hey, I’m Franck Fierro.</h1>
+    <p class="mt-3 max-w-3xl text-balance text-[clamp(2.25rem,9vw,3rem)] font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">Building intelligent systems.</p>
+    <p class="mt-5 max-w-2xl text-lg leading-relaxed text-base-content/80">
+      I’m a software and research engineer at the University of Alcalá. I build and evaluate software for autonomous vehicles, with a focus on performance, reliability and reproducible experiments.
+    </p>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a href="#selected-work" class="btn btn-primary" data-analytics-event="navigation_click" data-analytics-label="home_selected_work">View my work <span aria-hidden="true">↓</span></a>
+      <a href={CV_PDF} download class="btn btn-outline" data-analytics-event="cv_download" data-analytics-label="home_cv_pdf">Download CV</a>
     </div>
-  </div>
+    <div class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-base-content/75">
+      <span class="basis-full sm:basis-auto">RobeSafe Research Group · Madrid, Spain</span>
+      <a href={GITHUB_URL} class="link link-primary font-semibold underline-offset-4">GitHub</a>
+      <a href={LINKEDIN_URL} class="link link-primary font-semibold underline-offset-4">LinkedIn</a>
+    </div>
+  </section>
 
-  <div class="my-8"></div>
-  <!-- Latest News -->
-  <section class="mb-12">
-    <div class="mb-6 border-l-4 border-primary pl-5">
-      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p class="text-sm font-semibold uppercase tracking-wide text-primary">Recent activity</p>
-          <h2 class="mt-1 text-4xl font-bold leading-tight">Latest News</h2>
-          <p class="mt-2 max-w-2xl text-base-content/70">
-            A quick snapshot of recent research updates, papers, and academic milestones.
-          </p>
-        </div>
-        <a href="/news" class="btn btn-sm btn-primary shrink-0" data-analytics-event="navigation_click" data-analytics-category="navigation" data-analytics-label="latest_news_view_all">
-          View all
-        </a>
-      </div>
+  <section id="selected-work" class="mb-12 scroll-mt-24 border-t border-base-300 pt-7 sm:pt-9" aria-labelledby="work-title">
+    <h2 id="work-title" class="mb-5 text-3xl font-bold tracking-tight sm:text-4xl">Selected Work</h2>
+    <div class="grid gap-5 md:grid-cols-2">
+      {featuredWork.map((project, index) => (
+        <article class="overflow-hidden rounded-xl border border-base-300 bg-base-100">
+          <a href={`/work/${project.slug}/`} class="group block h-full focus-visible:outline focus-visible:-outline-offset-2 focus-visible:outline-primary" data-analytics-event="work_click" data-analytics-label={project.slug}>
+            <img src={project.image} alt={project.imageAlt} width={project.width} height={project.height} class="aspect-[16/9] w-full bg-base-200 object-cover" decoding="async" loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : undefined} />
+            <div class="p-5 sm:p-6">
+              <p class="text-sm font-semibold text-primary">{project.field}</p>
+              <h3 class="mt-1 text-2xl font-bold group-hover:text-primary">{project.title}</h3>
+              <p class="mt-2 text-base-content/75">{project.summary}</p>
+              <p class="mt-4 text-sm font-semibold text-primary">Read case study <span aria-hidden="true">→</span></p>
+            </div>
+          </a>
+        </article>
+      ))}
+    </div>
+    <dl class="mt-6 grid grid-cols-2 gap-4 border-y border-base-300 py-4 sm:grid-cols-4">
+      <div><dt class="text-sm text-base-content/70">Controllers compared</dt><dd class="font-semibold">4</dd></div>
+      <div><dt class="text-sm text-base-content/70">Nominal CARLA rate</dt><dd class="font-semibold">20 Hz</dd></div>
+      <div><dt class="text-sm text-base-content/70">Conference</dt><dd class="font-semibold">IEEE ITSC 2026</dd></div>
+      <div><dt class="text-sm text-base-content/70">Master’s distinction</dt><dd><a href="/news/#cybersecurity-masters-extraordinary-award" class="link link-primary font-semibold underline-offset-4">Extraordinary Award</a></dd></div>
+    </dl>
+  </section>
+
+  <section class="mb-12 border-t border-base-300 pt-8" aria-labelledby="latest-news">
+    <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+      <h2 id="latest-news" class="text-3xl font-bold sm:text-4xl">Latest News</h2>
+      <a href="/news/" class="btn btn-primary h-11 min-h-11 shrink-0 gap-2 rounded-lg px-4 shadow-sm hover:shadow-md" data-analytics-event="navigation_click" data-analytics-category="navigation" data-analytics-label="latest_news_view_all">
+        All news <span aria-hidden="true" class="text-lg leading-none">→</span>
+      </a>
     </div>
 
     <div class="grid gap-4 md:grid-cols-2">
-      {latestNews.map((item) => (
-        <article class="group rounded-lg border border-base-300 bg-base-200/70 p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/60 hover:bg-base-200 hover:shadow-md">
-          <div class="mb-4 flex items-center justify-between gap-3">
-            <div class="rounded-md bg-primary px-3 py-2 text-primary-content">
-              <span class="block text-xs font-semibold uppercase leading-none">{item.date}</span>
-              <span class="mt-1 block text-lg font-bold leading-none">{item.year}</span>
-            </div>
-            <span class="h-px flex-1 bg-base-300 transition-colors group-hover:bg-primary/40"></span>
-          </div>
-
-          <h3 class="mb-3 text-xl font-bold leading-snug">
-            {'link' in item && item.link ? (
-              <a
-                href={item.link}
-                class="inline-flex items-center gap-2 transition-colors hover:text-primary"
-                data-analytics-event="news_link_click"
-                data-analytics-category="research"
-                data-analytics-label={`${item.year}-${item.date}-${item.title.replace(/<[^>]*>/g, "")}`}
-              >
-                <span set:html={item.title} />
-                {'icon' in item && item.icon && <span class="shrink-0" set:html={item.icon} />}
-              </a>
-            ) : (
-              <span class="inline-flex items-center gap-2">
-                <span set:html={item.title} />
-                {'icon' in item && item.icon && <span class="shrink-0" set:html={item.icon} />}
-              </span>
+      {latestNews.map((item, index) => (
+        <article class="overflow-hidden rounded-xl border border-base-300 bg-base-100 transition-colors hover:border-primary/60 focus-within:border-primary">
+          <a
+            href={item.href}
+            aria-labelledby={`latest-news-title-${index}`}
+            class="group flex h-full flex-col focus-visible:outline focus-visible:-outline-offset-2 focus-visible:outline-primary"
+            data-analytics-event="news_link_click"
+            data-analytics-category="research"
+            data-analytics-label={item.publicationSlug ?? item.slug ?? `${item.year}-${item.date}-${item.title}`}
+          >
+            {item.image && (
+              <img src={item.image} alt={item.imageAlt ?? ''} class="aspect-video w-full object-cover" loading="lazy" decoding="async" />
             )}
-          </h3>
-
-          <p class="text-base-content/75" set:html={item.description}></p>
+            <div class="flex flex-1 flex-col p-5 sm:p-6">
+              <p class="mb-2 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm font-medium text-base-content/70">
+                <span>{item.date} {item.year}</span>
+              </p>
+              <h3 id={`latest-news-title-${index}`} class="text-balance text-2xl font-bold leading-snug group-hover:text-primary group-focus-visible:text-primary">{item.title}</h3>
+              <p class="mt-2 text-base-content/75">{item.summary}</p>
+              <p class="mt-auto pt-4 text-sm font-semibold text-primary">
+                Read the update <span aria-hidden="true">→</span>
+              </p>
+            </div>
+          </a>
         </article>
       ))}
     </div>
   </section>
 
-
+  <section id="contact" class="mb-12 scroll-mt-20 rounded-lg border border-base-300 bg-base-200/70 p-6">
+    <h2 class="mt-1 text-3xl font-bold">Contact</h2>
+    <p class="mt-2 max-w-2xl text-base-content/75">
+      Based in Madrid, Spain.
+    </p>
+    <div class="mt-5 flex flex-wrap gap-3">
+      <a href={`mailto:${CONTACT_EMAIL}`} class="btn btn-primary" data-analytics-event="contact_click" data-analytics-category="engagement" data-analytics-label="email">Email me</a>
+      <a href={LINKEDIN_URL} target="_blank" rel="noopener" class="btn btn-outline" data-analytics-event="contact_click" data-analytics-category="engagement" data-analytics-label="linkedin">LinkedIn</a>
+      <a href={GITHUB_URL} target="_blank" rel="noopener" class="btn btn-outline" data-analytics-event="contact_click" data-analytics-category="engagement" data-analytics-label="github">GitHub</a>
+    </div>
+  </section>
 </BaseLayout>

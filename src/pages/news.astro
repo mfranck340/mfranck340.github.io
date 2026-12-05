@@ -1,27 +1,38 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { news } from "../content/news";
+import { publications } from "../content/publications";
 
 const defaultNewsImage = "/post_img.webp";
 const newsGroups = news.map((yearGroup) => ({
   ...yearGroup,
-  items: yearGroup.items.map((item) => ({
-    ...item,
-    year: yearGroup.year,
-    plainTitle: item.title.replace(/<[^>]*>/g, ""),
-    analyticsLabel: `${yearGroup.year}-${item.date}-${item.title.replace(/<[^>]*>/g, "")}`,
-    image: (item as { image?: string }).image ?? defaultNewsImage,
-    imagePosition: (item as { imagePosition?: string }).imagePosition ?? "center",
-    eventLayout: (item as { eventLayout?: string }).eventLayout ?? "split",
-    cardType: (item as { cardType?: string }).cardType ?? "event",
-    milestoneType: (item as { milestoneType?: string }).milestoneType ?? "Milestone",
-    publicationType: (item as { publicationType?: string }).publicationType ?? "Publication",
-    publicationVenue: (item as { publicationVenue?: string }).publicationVenue,
-  })),
+  items: yearGroup.items.map((item) => {
+    const publication = publications.find(({ slug }) => slug === item.publicationSlug);
+    const plainTitle = item.title.replace(/<[^>]*>/g, "");
+    return {
+      ...item,
+      year: yearGroup.year,
+      plainTitle,
+      analyticsLabel: `${yearGroup.year}-${item.date}-${plainTitle}`,
+      hasImage: Boolean(item.image),
+      image: item.image ?? publication?.figures[0].src ?? defaultNewsImage,
+      imageAlt: item.imageAlt ?? publication?.figures[0].alt ?? "",
+      imagePosition: item.imagePosition ?? "center",
+      eventLayout: item.eventLayout ?? "split",
+      milestoneType: item.milestoneType ?? "Milestone",
+      publicationType: item.publicationType ?? "Publication",
+      link: publication ? `/publications/${publication.slug}/` : item.link,
+      icon: publication ? undefined : item.icon,
+    };
+  }),
 }));
 ---
 
-<BaseLayout title="News & Updates" sideBarActiveItemID="news">
+<BaseLayout
+  title="Research News & Updates"
+  description="Research updates from Franck Fierro, including autonomous driving demos, robotics conferences, new papers and milestones at the University of Alcalá."
+  sideBarActiveItemID="news"
+>
   <section class="mb-10 mt-5">
     <div class="mb-8 border-b border-base-300 pb-5">
       <p class="text-sm font-semibold uppercase tracking-wide text-primary">Research activity</p>
@@ -35,7 +46,7 @@ const newsGroups = news.map((yearGroup) => ({
       {newsGroups.map((yearGroup) => (
         <section aria-labelledby={`news-year-${yearGroup.year}`}>
           <div class="sticky top-16 z-20 mb-5 flex items-center gap-4 bg-base-100/95 py-2 backdrop-blur supports-[backdrop-filter]:bg-base-100/80 lg:top-0">
-            <h2 id={`news-year-${yearGroup.year}`} class="shrink-0 text-2xl font-bold text-primary">{yearGroup.year}</h2>
+            <h2 id={`news-year-${yearGroup.year}`} class="shrink-0 scroll-mt-24 text-2xl font-bold text-primary">{yearGroup.year}</h2>
             <span class="h-px flex-1 bg-gradient-to-r from-primary/70 via-base-300 to-transparent" aria-hidden="true"></span>
           </div>
 
@@ -44,7 +55,7 @@ const newsGroups = news.map((yearGroup) => ({
 
             <div class="space-y-7">
               {yearGroup.items.map((item) => (
-                <div class="relative">
+                <div id={item.slug} class="relative scroll-mt-32 lg:scroll-mt-16">
                   <span
                     class:list={[
                       "absolute left-[-1.45rem] top-8 z-10 h-3 w-3 rounded-full ring-4 ring-base-100",
@@ -71,9 +82,9 @@ const newsGroups = news.map((yearGroup) => ({
                 >
                   <img
                     src={item.image}
-                    alt=""
+                    alt={item.imageAlt}
                     loading="lazy"
-                    class="h-48 w-full object-cover transition-transform duration-300 group-hover:scale-105 md:h-full"
+                    class="h-48 w-full object-contain transition-transform duration-300 group-hover:scale-105 md:h-full"
                     style={`object-position: ${item.imagePosition};`}
                   />
                   <div class="absolute inset-0 bg-gradient-to-r from-base-300/35 to-transparent"></div>
@@ -92,7 +103,7 @@ const newsGroups = news.map((yearGroup) => ({
                     <span class="h-px flex-1 bg-base-300 transition-colors group-hover:bg-primary/40"></span>
                   </div>
 
-                  <h2 class="mb-3 text-2xl font-bold leading-snug">
+                  <h3 class="mb-3 text-2xl font-bold leading-snug">
                     {item.link ? (
                       <a
                         href={item.link}
@@ -110,7 +121,7 @@ const newsGroups = news.map((yearGroup) => ({
                         {item.icon && <span class="shrink-0" set:html={item.icon} />}
                       </span>
                     )}
-                  </h2>
+                  </h3>
 
                   <p class="text-base-content/75" set:html={item.description}></p>
                 </div>
@@ -120,7 +131,7 @@ const newsGroups = news.map((yearGroup) => ({
 
           {item.cardType === "event" && (
             <article class="group overflow-hidden rounded-lg border border-base-300 bg-base-100 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-secondary/60 hover:shadow-md">
-              {item.eventLayout === "wide-image" ? (
+              {item.eventLayout === "wide-image" || !item.hasImage ? (
                 <>
                   <div class="p-6">
                     <div class="mb-5 flex items-center gap-3">
@@ -131,7 +142,7 @@ const newsGroups = news.map((yearGroup) => ({
                       <span class="badge badge-outline">Event</span>
                     </div>
 
-                    <h2 class="mb-3 text-3xl font-bold leading-tight">
+                    <h3 class="mb-3 text-3xl font-bold leading-tight">
                       {item.link ? (
                         <a
                           href={item.link}
@@ -149,31 +160,33 @@ const newsGroups = news.map((yearGroup) => ({
                           {item.icon && <span class="shrink-0" set:html={item.icon} />}
                         </span>
                       )}
-                    </h2>
+                    </h3>
 
                     <p class="text-base-content/75" set:html={item.description}></p>
                   </div>
 
-                  <a
-                    href={item.link ?? "#"}
-                    class:list={[
-                      "relative block aspect-[16/7] overflow-hidden bg-base-200",
-                      !item.link && "pointer-events-none",
-                    ]}
-                    aria-label={item.plainTitle}
-                    data-analytics-event="news_link_click"
-                    data-analytics-category="research"
-                    data-analytics-label={item.analyticsLabel}
-                  >
-                    <img
-                      src={item.image}
-                      alt=""
-                      loading="lazy"
-                      class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                      style={`object-position: ${item.imagePosition};`}
-                    />
-                    <div class="absolute inset-0 bg-gradient-to-t from-base-100/15 to-transparent"></div>
-                  </a>
+                  {item.hasImage && (
+                    <a
+                      href={item.link ?? "#"}
+                      class:list={[
+                        "relative block aspect-[16/7] overflow-hidden bg-base-200",
+                        !item.link && "pointer-events-none",
+                      ]}
+                      aria-label={item.plainTitle}
+                      data-analytics-event="news_link_click"
+                      data-analytics-category="research"
+                      data-analytics-label={item.analyticsLabel}
+                    >
+                      <img
+                        src={item.image}
+                        alt={item.imageAlt}
+                        loading="lazy"
+                        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        style={`object-position: ${item.imagePosition};`}
+                      />
+                      <div class="absolute inset-0 bg-gradient-to-t from-base-100/15 to-transparent"></div>
+                    </a>
+                  )}
                 </>
               ) : (
                 <div class="grid gap-0 md:grid-cols-2">
@@ -186,7 +199,7 @@ const newsGroups = news.map((yearGroup) => ({
                       <span class="badge badge-outline">Event</span>
                     </div>
 
-                    <h2 class="mb-3 text-3xl font-bold leading-tight">
+                    <h3 class="mb-3 text-3xl font-bold leading-tight">
                       {item.link ? (
                         <a
                           href={item.link}
@@ -204,7 +217,7 @@ const newsGroups = news.map((yearGroup) => ({
                           {item.icon && <span class="shrink-0" set:html={item.icon} />}
                         </span>
                       )}
-                    </h2>
+                    </h3>
 
                     <p class="text-base-content/75" set:html={item.description}></p>
                   </div>
@@ -222,7 +235,7 @@ const newsGroups = news.map((yearGroup) => ({
                   >
                     <img
                       src={item.image}
-                      alt=""
+                      alt={item.imageAlt}
                       loading="lazy"
                       class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                       style={`object-position: ${item.imagePosition};`}
@@ -245,7 +258,7 @@ const newsGroups = news.map((yearGroup) => ({
                     <span class="badge badge-outline">{item.milestoneType}</span>
                   </div>
 
-                  <h2 class="mb-3 text-2xl font-bold leading-snug">
+                  <h3 class="mb-3 text-2xl font-bold leading-snug">
                     {item.link ? (
                       <a
                         href={item.link}
@@ -263,7 +276,7 @@ const newsGroups = news.map((yearGroup) => ({
                         {item.icon && <span class="shrink-0" set:html={item.icon} />}
                       </span>
                     )}
-                  </h2>
+                  </h3>
 
                   <p class="text-base-content/75" set:html={item.description}></p>
                 </div>
@@ -292,7 +305,7 @@ const newsGroups = news.map((yearGroup) => ({
                     <span class="badge badge-outline">Achievement</span>
                   </div>
 
-                  <h2 class="mb-3 text-2xl font-bold leading-snug">
+                  <h3 class="mb-3 text-2xl font-bold leading-snug">
                     {item.link ? (
                       <a
                         href={item.link}
@@ -310,7 +323,7 @@ const newsGroups = news.map((yearGroup) => ({
                         {item.icon && <span class="shrink-0" set:html={item.icon} />}
                       </span>
                     )}
-                  </h2>
+                  </h3>
 
                   <p class="text-base-content/75" set:html={item.description}></p>
                 </div>

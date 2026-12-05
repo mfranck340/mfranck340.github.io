@@ -1,0 +1,47 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+import { featuredWork } from '../../content/work';
+import sources from '../../data/benchmark-results.json';
+
+const project = featuredWork[1];
+const release = `${project.repository}/blob/${sources.cityRevision}`;
+---
+
+<EditorialLayout title={project.title} description={project.summary} section="work" back="/#selected-work" backLabel="Selected Work" image={project.image} imageAlt={project.imageAlt}>
+  <div slot="actions" class="mt-5 flex flex-wrap gap-3">
+    <a class="btn btn-primary" href={project.repository}>View the repository</a>
+    <a class="btn btn-outline" href={`${release}/README.md#use-it-in-your-profile-readme`}>See setup instructions</a>
+  </div>
+
+  <section>
+    <h2>Day and night</h2>
+    <figure>
+      <img src="/work/commit-city-light.webp" alt="A daytime isometric city with pastel buildings, trees and charts showing GitHub activity." width="1320" height="635" class="w-full rounded-xl" decoding="async" />
+      <figcaption class="mt-2 text-sm">Daytime preview from the public project. Each lot represents a day and building height reflects activity.</figcaption>
+    </figure>
+    <figure>
+      <img src="/work/commit-city-dark.webp" alt="Nighttime version of the same isometric city, with a dark sky and lit windows and roads." width="1320" height="635" class="w-full rounded-xl" loading="lazy" decoding="async" />
+      <figcaption class="mt-2 text-sm">Nighttime preview of the same contribution data.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Engineering approach</h2>
+    <p>I built a reusable renderer that maps contribution history to a city layout. Each date becomes a lot. Activity controls building height and colour, and a seeded generator keeps lots recognisable across scheduled renders.</p>
+    <ol class="list-decimal space-y-2 pl-5">
+      <li>The <a href={`${release}/src/github.js`} class="link link-primary underline-offset-4">data layer</a> reads GitHub’s contribution calendar.</li>
+      <li>The <a href={`${release}/src/render.js`} class="link link-primary underline-offset-4">renderer</a> places geometry and attributes in a self-contained SVG, with depth ordering so the car can pass behind buildings.</li>
+      <li>The <a href={`${release}/src/cli.js`} class="link link-primary underline-offset-4">CLI</a> and <a href={`${release}/action.yml`} class="link link-primary underline-offset-4">GitHub Action</a> expose themes and layout options. A scheduled workflow can refresh the artwork to follow the local time of day.</li>
+    </ol>
+    <figure class="grid gap-3 rounded-xl border border-base-300 bg-base-200/50 p-4 sm:grid-cols-[12rem_1fr] sm:items-center">
+      <img src="/work/commit-city-car.webp" alt="An enlarged isometric view of the commit-city car, with headlights and a roof-mounted lidar." width="384" height="240" class="w-full rounded-lg" loading="lazy" decoding="async" />
+      <figcaption class="text-sm">Vehicle glyph isolated from the published dark SVG. The renderer reuses facing variants to draw the car as it turns.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Try it</h2>
+    <p>Start from the <a href={`${release}/examples/commit-city.yml`} class="link link-primary underline-offset-4">example workflow</a>, or follow the <a href={`${release}/README.md`} class="link link-primary underline-offset-4">CLI instructions</a>. The <a href="https://github.com/mfranck340" class="link link-primary underline-offset-4">GitHub profile</a> hosts the animated version.</p>
+    <p><a href="/notes/deterministic-svg-renderer/" class="link link-primary underline-offset-4">Read the rendering note</a> for the trade-offs behind the SVG output.</p>
+  </section>
+</EditorialLayout>

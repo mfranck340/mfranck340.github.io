@@ -1,0 +1,54 @@
+{
+  "benchmarkRevision": "e6dc133249343ad82c7e77c1ca2cbe35aaaf9694",
+  "cityRevision": "6a6e2fdc0f39a1b5c4e3e8a638beac36a24151a3",
+  "results": [
+    {
+      "controller": "LQR",
+      "file": "dataset/exp_velocity/log_route16_LQR_3.5_10.0.csv",
+      "samples": 3970,
+      "timingSamples": 3970,
+      "lateralRmse": 0.08315644315901632,
+      "speedRmse": 0.7314330801367865,
+      "p50": 0.9130129997174663,
+      "p95": 1.3062565497421017,
+      "p99": 1.582407129872081,
+      "over50": 0
+    },
+    {
+      "controller": "NMPC",
+      "file": "dataset/exp_velocity/log_route16_MPC_STANDARD_3.5_10.0.csv",
+      "samples": 3951,
+      "timingSamples": 3951,
+      "lateralRmse": 0.2870721669594596,
+      "speedRmse": 0.9242932831479143,
+      "p50": 2.992505000293022,
+      "p95": 4.019007999886526,
+      "p99": 4.7509840001112025,
+      "over50": 0
+    },
+    {
+      "controller": "Adaptive NMPC",
+      "file": "dataset/exp_velocity/log_route16_MPC_ADAPTIVE_3.5_10.0.csv",
+      "samples": 5231,
+      "timingSamples": 5231,
+      "lateralRmse": 0.2981228033261093,
+      "speedRmse": 0.8703454630844043,
+      "p50": 0.5637980002575205,
+      "p95": 0.8798459998615726,
+      "p99": 1.0145521004233158,
+      "over50": 0
+    },
+    {
+      "controller": "DeePC",
+      "file": "dataset/exp_velocity/log_route16_DeePC_3.5_10.0.csv",
+      "samples": 4662,
+      "timingSamples": 4662,
+      "lateralRmse": 0.13257934366144836,
+      "speedRmse": 0.5688359258978654,
+      "p50": 86.84239249987513,
+      "p95": 98.75315179942845,
+      "p99": 108.09145325977626,
+      "over50": 4662
+    }
+  ]
+}
