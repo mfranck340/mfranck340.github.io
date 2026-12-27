@@ -38,7 +38,7 @@ const profile = {
 
 const latestNews = news
   .flatMap((yearGroup) => yearGroup.items.map((item) => ({ ...item, year: yearGroup.year })))
-  .slice(0, 3)
+  .slice(0, 6)
   .map((item) => ({
     ...item,
     title: item.homeTitle ?? item.title,
@@ -55,62 +55,68 @@ const skills = [
   { area: 'Systems & Observability', items: ['Linux', 'Docker', 'Kubernetes', 'ROS 2', 'OpenTelemetry', 'Prometheus', 'Grafana'] },
 ];
 
+const featuredProject = {
+  slug: 'route-tracking-benchmark',
+  image: '/publications/carla-route-tracking.webp',
+  alt: 'Simulated car following a street route in CARLA',
+  context: 'IEEE ITSC 2026 · First author',
+  title: 'Benchmark of four driving controllers',
+  problem: 'Driving controllers are hard to compare when each one runs under different conditions.',
+  work: 'I ran LQR, MPC, Adaptive MPC and DeePC in the CARLA simulator with the same routes, limits and metrics, and published the code and logs.',
+  results: [
+    { value: '0.9 ms', label: 'Adaptive MPC compute time (p95), down from 4.0 ms with MPC' },
+    { value: '96 ms', label: 'Public DeePC version (p95), over the 50 ms control step' },
+  ],
+  stack: 'Python · CARLA · Docker · acados',
+  links: [
+    { label: 'Code and logs', url: 'https://github.com/mfranck340/route-tracking-benchmark' },
+    { label: 'Paper details', url: '/publications/model-based-to-data-driven-route-tracking-itsc2026/' },
+  ],
+};
+
 const projects = [
-  {
-    slug: 'route-tracking-benchmark',
-    image: '/publications/carla-route-tracking.webp',
-    alt: 'Simulated car following a street route in CARLA',
-    context: 'IEEE ITSC 2026 · First author',
-    title: 'Benchmark of four driving controllers',
-    summary: 'I compared LQR, MPC, Adaptive MPC and DeePC in the CARLA simulator, with the same routes, limits and metrics. The code and logs are public.',
-    results: [
-      { value: '0.9 ms', label: 'Adaptive MPC compute time (p95), down from 4.0 ms with MPC' },
-      { value: '96 ms', label: 'Public DeePC version (p95), over the 50 ms control step' },
-    ],
-    stack: 'Python · CARLA · Docker · acados',
-    links: [
-      { label: 'Code and logs', url: 'https://github.com/mfranck340/route-tracking-benchmark' },
-      { label: 'Paper details', url: '/publications/model-based-to-data-driven-route-tracking-itsc2026/' },
-    ],
-  },
   {
     slug: 'drive-stack',
     image: driveStack,
-    imagePosition: 'center 40%',
-    alt: 'DriveStack cockpit with speed, camera view and route during a CARLA simulation',
+    imagePosition: '12% 30%',
     context: 'Open source · Simulation',
     title: 'DriveStack',
-    summary: 'A ROS 2 autonomous-driving simulation with a Qt cockpit. OpenTelemetry, Prometheus and Grafana show whether the control loop keeps up.',
+    problem: 'Find out whether a ROS 2 control loop keeps up while the car drives.',
+    work: 'Connected a CARLA simulation and a Qt cockpit to Grafana through OpenTelemetry.',
+    result: 'Ten dashboards for control timing, sensor rates and node health.',
     links: [{ label: 'Code and dashboards', url: 'https://github.com/mfranck340/drive-stack' }],
   },
   {
     slug: 'autonomous-car-demos',
     image: '/news/avad-demo-2024.jpg',
-    imagePosition: 'center 84%',
-    alt: 'The RobeSafe team around its autonomous car',
-    context: 'RobeSafe · 2024 and 2025',
-    title: 'Live demos on a real autonomous car',
-    summary: 'Helped run the group’s driving stack in public at the AVAD event and European Researchers’ Night.',
+    imagePosition: '62% 84%',
+    context: 'RobeSafe · Real vehicle',
+    title: 'Live demos on an autonomous car',
+    problem: 'Show the group’s driving software working on a real car, in front of the public.',
+    work: 'Tested the software on the vehicle with the RobeSafe team.',
+    result: 'Two public demos, in 2024 and 2025.',
     links: [{ label: 'About the AVAD event', url: 'https://cultura.uah.es/es/evento/Coche-autonomo.-Proyecto-AVAD/' }],
   },
   {
     slug: 'minishell',
     image: minishell,
-    imagePosition: 'center 22%',
-    alt: 'Minishell running commands, a pipe and redirections',
+    imagePosition: 'left 22%',
     context: '42 Madrid · Team of two',
     title: 'Minishell',
-    summary: 'A Unix shell written in C, with its own parser, pipes, redirections, heredocs and signal handling.',
+    problem: 'Rebuild the core of a Unix shell in C.',
+    work: 'Built the parser, pipes, redirections, heredocs and signal handling with a teammate.',
+    result: 'A working shell with seven built-in commands.',
     links: [{ label: 'Code', url: 'https://github.com/mfranck340/minishell' }],
   },
   {
     slug: 'commit-city',
     image: commitCity,
-    imagePosition: 'center 84%',
-    alt: 'Isometric city generated from GitHub contributions',
+    imagePosition: '75% 70%',
     context: 'Open source · GitHub Action',
     title: 'Commit City',
-    summary: 'Turns a year of GitHub contributions into an animated city, one building per day.',
+    problem: 'Show a year of GitHub activity at a glance.',
+    work: 'Wrote a GitHub Action that turns each day of contributions into a building.',
+    result: 'An animated city in a single SVG, with no JavaScript.',
     links: [{ label: 'Code', url: 'https://github.com/mfranck340/commit-city' }],
   },
 ];
@@ -142,7 +148,7 @@ const projects = [
       </a>
       <a href="/publications/" class="btn btn-outline" data-analytics-event="navigation_click" data-analytics-category="navigation" data-analytics-label="home_publications">Publications</a>
       <a href={GITHUB_URL} target="_blank" rel="noopener" class="btn btn-outline" data-analytics-event="social_click" data-analytics-category="engagement" data-analytics-label="home_github">GitHub</a>
-      <a href="#contact" class="btn btn-ghost" data-analytics-event="navigation_click" data-analytics-category="navigation" data-analytics-label="home_contact">Contact</a>
+      <a href={`mailto:${CONTACT_EMAIL}`} class="btn btn-ghost" data-contact-open aria-haspopup="dialog" data-analytics-event="navigation_click" data-analytics-category="navigation" data-analytics-label="home_contact">Contact</a>
     </div>
   </section>
 
@@ -154,36 +160,56 @@ const projects = [
       </a>
     </div>
 
-    <div class="grid gap-4 md:grid-cols-2">
-      {projects.map((project, index) => (
-        <article class:list={[
-          "flex flex-col overflow-hidden rounded-xl border border-base-300 bg-base-100 transition-colors hover:border-primary/60 focus-within:border-primary",
-          index === 0 && "md:row-span-2",
-        ]}>
-          <img src={project.image} alt={project.alt} class:list={["w-full object-cover", index === 0 ? "aspect-video md:aspect-auto md:h-0 md:min-h-48 md:flex-1" : "aspect-[16/7]"]} style={project.imagePosition && `object-position: ${project.imagePosition};`} loading={index > 2 ? "lazy" : undefined} decoding="async" />
-          <div class:list={["flex flex-col p-5 sm:p-6", index !== 0 && "flex-1"]}>
-            <p class="mb-2 text-sm font-medium text-primary">{project.context}</p>
-            <h3 class:list={["text-balance font-bold leading-snug", index === 0 ? "text-2xl" : "text-xl"]}>{project.title}</h3>
-            <p class="mt-2 text-base-content/75">{project.summary}</p>
-            {project.results && (
-              <dl class="mt-5 grid grid-cols-2 gap-4">
-                {project.results.map((result) => (
-                  <div class="flex flex-col-reverse justify-end border-l-2 border-primary pl-3">
-                    <dt class="text-sm leading-snug text-base-content/70">{result.label}</dt>
-                    <dd class="text-3xl font-bold">{result.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            )}
-            {project.stack && <p class="mt-5 text-sm text-base-content/70">{project.stack}</p>}
-            <p class="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-4 text-sm font-semibold text-primary">
-              {project.links.map((link) => (
+    <article class="grid overflow-hidden rounded-xl border border-base-300 bg-base-100 transition-colors hover:border-primary/60 focus-within:border-primary md:grid-cols-2">
+      <img src={featuredProject.image} alt={featuredProject.alt} class="aspect-video h-full w-full object-cover md:aspect-auto" decoding="async" />
+      <div class="flex flex-col p-5 sm:p-6">
+        <p class="mb-2 text-sm font-medium text-primary">{featuredProject.context}</p>
+        <h3 class="text-balance text-2xl font-bold leading-snug">{featuredProject.title}</h3>
+        <p class="mt-3 text-base-content/75">{featuredProject.problem} {featuredProject.work}</p>
+        <dl class="mt-5 grid grid-cols-2 gap-4">
+          {featuredProject.results.map((result) => (
+            <div class="flex flex-col-reverse justify-end border-l-2 border-primary pl-3">
+              <dt class="text-sm leading-snug text-base-content/70">{result.label}</dt>
+              <dd class="text-3xl font-bold">{result.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="mt-5 text-sm text-base-content/70">{featuredProject.stack}</p>
+        <p class="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-4 text-sm font-semibold text-primary">
+          {featuredProject.links.map((link) => (
+              <a href={link.url} class="hover:underline" target={link.url.startsWith('http') ? '_blank' : undefined} rel={link.url.startsWith('http') ? 'noopener' : undefined} data-analytics-event="project_link_click" data-analytics-category="projects" data-analytics-label={`${featuredProject.slug}:${link.label}`}>
+                {link.label} <span aria-hidden="true">→</span>
+              </a>
+            ))}
+        </p>
+      </div>
+    </article>
+
+    <div class="mt-4 grid gap-4 md:grid-cols-2">
+      {projects.map((project) => (
+        <article class="flex flex-col rounded-xl border border-base-300 bg-base-100 p-5 transition-colors hover:border-primary/60 focus-within:border-primary">
+          <div class="flex items-center gap-4">
+            <img src={project.image} alt="" class="h-20 w-20 shrink-0 rounded-lg object-cover" style={`object-position: ${project.imagePosition};`} loading="lazy" decoding="async" />
+            <div class="min-w-0">
+              <p class="mb-1 text-sm font-medium text-primary">{project.context}</p>
+              <h3 class="text-balance text-xl font-bold leading-snug">{project.title}</h3>
+            </div>
+          </div>
+          <dl class="mt-4 space-y-2 text-base-content/75">
+            {[['Problem', project.problem], ['My work', project.work], ['Result', project.result]].map(([label, text]) => (
+              <div class="grid grid-cols-[4.5rem_1fr] gap-2">
+                <dt class="text-sm font-semibold leading-6 text-base-content">{label}</dt>
+                <dd class="leading-6">{text}</dd>
+              </div>
+            ))}
+          </dl>
+          <p class="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-4 text-sm font-semibold text-primary">
+            {project.links.map((link) => (
                 <a href={link.url} class="hover:underline" target={link.url.startsWith('http') ? '_blank' : undefined} rel={link.url.startsWith('http') ? 'noopener' : undefined} data-analytics-event="project_link_click" data-analytics-category="projects" data-analytics-label={`${project.slug}:${link.label}`}>
                   {link.label} <span aria-hidden="true">→</span>
                 </a>
               ))}
-            </p>
-          </div>
+          </p>
         </article>
       ))}
     </div>
@@ -198,17 +224,31 @@ const projects = [
     </dl>
   </section>
 
-  <section class="mb-12 border-t border-base-300 pt-8" aria-labelledby="latest-news">
+  <section class="mb-12 border-t border-base-300 pt-8" aria-labelledby="latest-news" data-news-queue>
     <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
       <h2 id="latest-news" class="text-3xl font-bold sm:text-4xl">Latest News</h2>
-      <a href="/news/" class="btn btn-primary h-11 min-h-11 shrink-0 gap-2 rounded-lg px-4 shadow-sm hover:shadow-md" data-analytics-event="navigation_click" data-analytics-category="navigation" data-analytics-label="latest_news_view_all">
-        All news <span aria-hidden="true" class="text-lg leading-none">→</span>
-      </a>
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="hidden items-center gap-2" role="group" aria-label="News controls" data-news-controls>
+          <button type="button" class="btn btn-circle btn-outline h-11 min-h-11 w-11" aria-label="Previous news" data-news-previous>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+          </button>
+          <button type="button" class="btn btn-circle btn-outline h-11 min-h-11 w-11" aria-label="Pause automatic news" data-news-toggle>
+            <svg xmlns="http://www.w3.org/2000/svg" data-icon-pause class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6v12M15 6v12" /></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" data-icon-play class="hidden h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z" /></svg>
+          </button>
+          <button type="button" class="btn btn-circle btn-outline h-11 min-h-11 w-11" aria-label="Next news" data-news-next>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+          </button>
+        </div>
+        <a href="/news/" class="btn btn-primary h-11 min-h-11 shrink-0 gap-2 rounded-lg px-4 shadow-sm hover:shadow-md" data-analytics-event="navigation_click" data-analytics-category="navigation" data-analytics-label="latest_news_view_all">
+          All news <span aria-hidden="true" class="text-lg leading-none">→</span>
+        </a>
+      </div>
     </div>
 
-    <div class="grid gap-4 md:grid-cols-3">
+    <div class="relative flex snap-x snap-mandatory gap-4 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" data-news-track>
       {latestNews.map((item, index) => (
-        <article class="overflow-hidden rounded-xl border border-base-300 bg-base-100 transition-colors hover:border-primary/60 focus-within:border-primary">
+        <article class="w-[85%] shrink-0 snap-start overflow-hidden rounded-xl border border-base-300 bg-base-100 transition-colors hover:border-primary/60 focus-within:border-primary sm:w-[calc((100%-1rem)/2)] md:w-[calc((100%-2rem)/3)]">
           <a
             href={item.href}
             aria-labelledby={`latest-news-title-${index}`}
@@ -237,15 +277,91 @@ const projects = [
     </div>
   </section>
 
-  <section id="contact" class="mb-12 scroll-mt-20 rounded-lg border border-base-300 bg-base-200/70 p-6">
-    <h2 class="mt-1 text-3xl font-bold">Contact</h2>
-    <p class="mt-2 max-w-2xl text-base-content/75">
-      Based in Madrid, Spain. Open to hybrid or remote roles.
-    </p>
-    <div class="mt-5 flex flex-wrap gap-3">
-      <a href={`mailto:${CONTACT_EMAIL}`} class="btn btn-primary" data-analytics-event="contact_click" data-analytics-category="engagement" data-analytics-label="email">Email me</a>
-      <a href={LINKEDIN_URL} target="_blank" rel="noopener" class="btn btn-outline" data-analytics-event="contact_click" data-analytics-category="engagement" data-analytics-label="linkedin">LinkedIn</a>
-      <a href={GITHUB_URL} target="_blank" rel="noopener" class="btn btn-outline" data-analytics-event="contact_click" data-analytics-category="engagement" data-analytics-label="github">GitHub</a>
-    </div>
-  </section>
+  <script>
+    let stopNewsQueue = () => {};
+
+    function setupNewsQueue() {
+      stopNewsQueue();
+      const section = document.querySelector<HTMLElement>('[data-news-queue]');
+      const track = section?.querySelector<HTMLElement>('[data-news-track]');
+      const controls = section?.querySelector<HTMLElement>('[data-news-controls]');
+      const toggle = section?.querySelector<HTMLButtonElement>('[data-news-toggle]');
+      if (!section || !track || !controls || !toggle || track.children.length < 2) return;
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let playing = !reducedMotion.matches;
+      let hovered = false;
+      let visible = false;
+      let lastMove = Date.now();
+      let lastMoveStart = 0;
+      let target = 0;
+
+      const move = (direction: 1 | -1) => {
+        const [first, second] = track.children as unknown as HTMLElement[];
+        const step = second.offsetLeft - first.offsetLeft;
+        const behavior = reducedMotion.matches ? 'instant' : 'smooth';
+        // While a move is still animating, count from where it is heading.
+        let index = Date.now() - lastMoveStart < 700 ? target : Math.round(track.scrollLeft / step);
+        const lastIndex = Math.round((track.scrollWidth - track.clientWidth) / step);
+        // At either end, recycle a card so the queue never runs out.
+        if (direction === 1 && index >= lastIndex) {
+          const position = track.scrollLeft - step;
+          track.append(first);
+          track.scrollTo({ left: position, behavior: 'instant' });
+          index -= 1;
+        } else if (direction === -1 && index <= 0) {
+          const position = track.scrollLeft + step;
+          track.prepend(track.lastElementChild!);
+          track.scrollTo({ left: position, behavior: 'instant' });
+          index += 1;
+        }
+        target = index + direction;
+        track.scrollTo({ left: target * step, behavior });
+        lastMoveStart = Date.now();
+        lastMove = Date.now();
+      };
+
+      const updateToggle = () => {
+        toggle.setAttribute('aria-label', playing ? 'Pause automatic news' : 'Play automatic news');
+        toggle.querySelector('[data-icon-pause]')?.classList.toggle('hidden', !playing);
+        toggle.querySelector('[data-icon-play]')?.classList.toggle('hidden', playing);
+      };
+
+      controls.classList.remove('hidden');
+      controls.classList.add('flex');
+      updateToggle();
+      section.querySelector<HTMLElement>('[data-news-previous]')!.onclick = () => move(-1);
+      section.querySelector<HTMLElement>('[data-news-next]')!.onclick = () => move(1);
+      toggle.onclick = () => {
+        playing = !playing;
+        lastMove = Date.now();
+        updateToggle();
+      };
+      section.onpointerenter = (event) => { hovered = event.pointerType === 'mouse'; };
+      section.onpointerleave = () => { hovered = false; lastMove = Date.now(); };
+      track.ontouchstart = () => { lastMove = Date.now(); };
+      track.ontouchend = () => { lastMove = Date.now(); };
+
+      const observer = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        lastMove = Date.now();
+      }, { threshold: 0.4 });
+      observer.observe(track);
+
+      const timer = window.setInterval(() => {
+        const focused = section.contains(document.activeElement) && document.activeElement?.matches(':focus-visible');
+        const blocked = !playing || hovered || focused || !visible || document.hidden || document.querySelector('dialog[open]');
+        if (blocked) lastMove = Date.now();
+        else if (Date.now() - lastMove >= 5000) move(1);
+      }, 250);
+
+      stopNewsQueue = () => {
+        window.clearInterval(timer);
+        observer.disconnect();
+      };
+    }
+
+    document.addEventListener('astro:page-load', setupNewsQueue);
+    document.addEventListener('astro:before-swap', () => stopNewsQueue());
+  </script>
 </BaseLayout>

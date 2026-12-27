@@ -48,11 +48,11 @@ const readingLinks = [publication.original ?? publication.conferenceReference, .
 
     <section class="mb-8" aria-labelledby="publication-figures">
       <h2 id="publication-figures" class="mb-4 text-2xl font-bold">Supplementary images</h2>
-      <div class="grid gap-4 sm:grid-cols-2">
+      <div class="grid items-start gap-4 sm:grid-cols-2">
         {publication.figures.map((figure) => (
-          <figure class="overflow-hidden rounded-xl border border-base-300 bg-base-100">
+          <figure class:list={["overflow-hidden rounded-xl border border-base-300 bg-base-100", figure.wide && "sm:col-span-2"]}>
             <a href={figure.src} target="_blank" rel="noopener" class="block bg-base-200 focus-visible:outline focus-visible:-outline-offset-2 focus-visible:outline-primary">
-              <img src={figure.src} alt={figure.alt} width={figure.width} height={figure.height} class="aspect-video w-full object-contain" loading="lazy" decoding="async" />
+              <img src={figure.src} alt={figure.alt} width={figure.width} height={figure.height} class="h-auto w-full" loading="lazy" decoding="async" />
             </a>
             <figcaption class="p-4 text-sm leading-relaxed text-base-content/75">{figure.caption}</figcaption>
           </figure>

@@ -1,0 +1,98 @@
+---
+import { CONTACT_EMAIL, CV_PDF, GITHUB_URL, LINKEDIN_URL } from '../config';
+---
+
+<dialog id="contact-panel" class="fixed m-0 w-[22rem] max-w-[calc(100vw-2rem)] rounded-xl border border-base-300 bg-base-100 p-5 text-base-content shadow-xl backdrop:bg-black/25" aria-labelledby="contact-panel-title">
+  <div class="flex items-start justify-between gap-3">
+    <h2 id="contact-panel-title" class="text-2xl font-bold">Contact</h2>
+    <button type="button" class="btn btn-circle btn-ghost btn-sm" aria-label="Close contact panel" data-contact-close>
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+  </div>
+  <p class="mt-1 text-base-content/75">Based in Madrid, Spain. Open to hybrid or remote roles.</p>
+
+  <div class="mt-4 flex items-center justify-between gap-2 rounded-lg bg-base-200 py-1.5 pl-4 pr-1.5">
+    <a href={`mailto:${CONTACT_EMAIL}`} class="min-w-0 break-words font-semibold hover:text-primary" data-analytics-event="contact_click" data-analytics-category="engagement" data-analytics-label="email">{CONTACT_EMAIL}</a>
+    <button type="button" class="btn btn-primary btn-sm w-20 shrink-0" data-contact-copy={CONTACT_EMAIL} aria-label="Copy email address" data-analytics-event="contact_click" data-analytics-category="engagement" data-analytics-label="copy_email">Copy</button>
+  </div>
+  <p class="sr-only" role="status" data-contact-status></p>
+
+  <div class="mt-3 grid grid-cols-3 gap-2">
+    <a href={LINKEDIN_URL} target="_blank" rel="noopener" class="btn btn-outline btn-sm h-10" data-analytics-event="contact_click" data-analytics-category="engagement" data-analytics-label="linkedin">LinkedIn</a>
+    <a href={GITHUB_URL} target="_blank" rel="noopener" class="btn btn-outline btn-sm h-10" data-analytics-event="contact_click" data-analytics-category="engagement" data-analytics-label="github">GitHub</a>
+    <a href={CV_PDF} download class="btn btn-outline btn-sm h-10" data-analytics-event="cv_download" data-analytics-category="engagement" data-analytics-label="contact_cv_pdf">CV</a>
+  </div>
+</dialog>
+
+<script>
+  const getPanel = () => document.querySelector<HTMLDialogElement>('#contact-panel');
+
+  function openPanel(trigger?: Element) {
+    const panel = getPanel();
+    if (!panel || panel.open) return;
+    panel.showModal();
+
+    const margin = 16;
+    const width = panel.offsetWidth;
+    const height = panel.offsetHeight;
+    let left = (window.innerWidth - width) / 2;
+    let top = (window.innerHeight - height) / 2;
+    const rect = trigger?.getBoundingClientRect();
+    if (rect?.width && window.innerWidth >= 1024) {
+      const inSidebar = Boolean(trigger?.closest('aside'));
+      left = inSidebar ? rect.right + margin : rect.left;
+      top = inSidebar ? rect.top : rect.bottom + 8;
+    }
+    panel.style.left = `${Math.max(margin, Math.min(left, window.innerWidth - width - margin))}px`;
+    panel.style.top = `${Math.max(margin, Math.min(top, window.innerHeight - height - margin))}px`;
+  }
+
+  async function copyEmail(button: HTMLElement) {
+    const status = getPanel()?.querySelector('[data-contact-status]');
+    try {
+      await navigator.clipboard.writeText(button.dataset.contactCopy ?? '');
+      button.textContent = 'Copied';
+      if (status) status.textContent = 'Email address copied';
+    } catch {
+      button.textContent = 'Failed';
+      if (status) status.textContent = 'The email address could not be copied';
+    }
+    window.setTimeout(() => {
+      button.textContent = 'Copy';
+      if (status) status.textContent = '';
+    }, 2000);
+  }
+
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+    const trigger = event.target.closest('[data-contact-open]');
+    if (trigger) {
+      event.preventDefault();
+      openPanel(trigger);
+      return;
+    }
+    const copyButton = event.target.closest<HTMLElement>('[data-contact-copy]');
+    if (copyButton) copyEmail(copyButton);
+
+    const panel = getPanel();
+    if (event.target.closest('[data-contact-close]')) panel?.close();
+    if (panel?.open && event.target === panel) {
+      const { left, right, top, bottom } = panel.getBoundingClientRect();
+      const inside = event.clientX >= left && event.clientX <= right && event.clientY >= top && event.clientY <= bottom;
+      if (!inside) panel.close();
+    }
+  });
+  // Mobile browsers fire resize when their address bar hides, so only react to width.
+  let lastWidth = window.innerWidth;
+  window.addEventListener('resize', () => {
+    if (window.innerWidth !== lastWidth) getPanel()?.close();
+    lastWidth = window.innerWidth;
+  });
+
+  // Old links to /#contact still open the panel.
+  const openFromHash = () => {
+    if (window.location.hash === '#contact') openPanel();
+  };
+  document.addEventListener('astro:page-load', openFromHash);
+  window.addEventListener('hashchange', openFromHash);
+</script>

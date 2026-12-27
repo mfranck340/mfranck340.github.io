@@ -15,7 +15,7 @@ const newsGroups = news.map((yearGroup) => ({
       plainTitle,
       analyticsLabel: `${yearGroup.year}-${item.date}-${plainTitle}`,
       hasImage: Boolean(item.image),
-      image: item.image ?? publication?.figures[0].src ?? defaultNewsImage,
+      image: item.image ?? defaultNewsImage,
       imagePosition: item.imagePosition ?? "center",
       eventLayout: item.eventLayout ?? "split",
       milestoneType: item.milestoneType ?? "Milestone",
@@ -67,63 +67,40 @@ const newsGroups = news.map((yearGroup) => ({
                   ></span>
           {item.cardType === "publication" && (
             <article class="group overflow-hidden rounded-lg border border-base-300 bg-base-100 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md">
-              <div class="grid gap-0 md:grid-cols-[240px_1fr]">
-                <a
-                  href={item.link ?? "#"}
-                  class:list={[
-                    "relative block min-h-48 overflow-hidden bg-base-200 md:min-h-full",
-                    !item.link && "pointer-events-none",
-                  ]}
-                  aria-label={item.plainTitle}
-                  data-analytics-event="news_link_click"
-                  data-analytics-category="research"
-                  data-analytics-label={item.analyticsLabel}
-                >
-                  <img
-                    src={item.image}
-                    alt=""
-                    loading="lazy"
-                    class="h-48 w-full object-contain transition-transform duration-300 group-hover:scale-105 md:h-full"
-                    style={`object-position: ${item.imagePosition};`}
-                  />
-                  <div class="absolute inset-0 bg-gradient-to-r from-base-300/35 to-transparent"></div>
-                </a>
-
-                <div class="p-5">
-                  <div class="mb-4 flex items-center gap-3">
-                    <div class="rounded-md bg-primary px-3 py-2 text-primary-content">
-                      <span class="block text-xs font-semibold uppercase leading-none">{item.date}</span>
-                      <span class="mt-1 block text-lg font-bold leading-none">{item.year}</span>
-                    </div>
-                    <span class="badge badge-outline">{item.publicationType}</span>
-                    {item.publicationVenue && (
-                      <span class="badge badge-ghost">{item.publicationVenue}</span>
-                    )}
-                    <span class="h-px flex-1 bg-base-300 transition-colors group-hover:bg-primary/40"></span>
+              <div class="p-5">
+                <div class="mb-4 flex flex-wrap items-center gap-3">
+                  <div class="rounded-md bg-primary px-3 py-2 text-primary-content">
+                    <span class="block text-xs font-semibold uppercase leading-none">{item.date}</span>
+                    <span class="mt-1 block text-lg font-bold leading-none">{item.year}</span>
                   </div>
-
-                  <h3 class="mb-3 text-2xl font-bold leading-snug">
-                    {item.link ? (
-                      <a
-                        href={item.link}
-                        class="inline-flex items-center gap-2 transition-colors hover:text-primary"
-                        data-analytics-event="news_link_click"
-                        data-analytics-category="research"
-                        data-analytics-label={item.analyticsLabel}
-                      >
-                        <span set:html={item.title} />
-                        {item.icon && <span class="shrink-0" set:html={item.icon} />}
-                      </a>
-                    ) : (
-                      <span class="inline-flex items-center gap-2">
-                        <span set:html={item.title} />
-                        {item.icon && <span class="shrink-0" set:html={item.icon} />}
-                      </span>
-                    )}
-                  </h3>
-
-                  <p class="text-base-content/75" set:html={item.description}></p>
+                  <span class="badge badge-outline">{item.publicationType}</span>
+                  {item.publicationVenue && (
+                    <span class="badge badge-ghost">{item.publicationVenue}</span>
+                  )}
+                  <span class="h-px flex-1 bg-base-300 transition-colors group-hover:bg-primary/40"></span>
                 </div>
+
+                <h3 class="mb-3 text-2xl font-bold leading-snug">
+                  {item.link ? (
+                    <a
+                      href={item.link}
+                      class="inline-flex items-center gap-2 transition-colors hover:text-primary"
+                      data-analytics-event="news_link_click"
+                      data-analytics-category="research"
+                      data-analytics-label={item.analyticsLabel}
+                    >
+                      <span set:html={item.title} />
+                      {item.icon && <span class="shrink-0" set:html={item.icon} />}
+                    </a>
+                  ) : (
+                    <span class="inline-flex items-center gap-2">
+                      <span set:html={item.title} />
+                      {item.icon && <span class="shrink-0" set:html={item.icon} />}
+                    </span>
+                  )}
+                </h3>
+
+                <p class="text-base-content/75" set:html={item.description}></p>
               </div>
             </article>
           )}

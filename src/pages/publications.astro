@@ -21,8 +21,8 @@ const sorted = [...publications].sort((a, b) => b.year - a.year);
     <div class="grid gap-5">
       {sorted.map((pub) => (
         <article class="group flex flex-col overflow-hidden rounded-lg border border-base-300 bg-base-100 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md md:flex-row">
-          <a href={`/publications/${pub.slug}/`} class="flex shrink-0 items-center bg-base-200 md:w-56" aria-label={pub.title} tabindex="-1">
-            <img src={pub.figures[0].src} alt="" width={pub.figures[0].width} height={pub.figures[0].height} class="aspect-video w-full object-contain" loading="lazy" decoding="async" />
+          <a href={`/publications/${pub.slug}/`} class="relative block aspect-video shrink-0 overflow-hidden bg-base-200 md:aspect-auto md:w-72" aria-label={pub.title} tabindex="-1">
+            <img src={pub.figures[0].src} alt="" width={pub.figures[0].width} height={pub.figures[0].height} class:list={["absolute inset-0 h-full w-full", pub.thumbnailBackground ? "object-contain" : "object-cover"]} style={{ objectPosition: pub.thumbnailPosition, backgroundColor: pub.thumbnailBackground }} loading="lazy" decoding="async" />
           </a>
           <div class="flex flex-1 flex-col p-5">
             <div class="mb-2 flex flex-wrap items-center gap-2 text-sm font-semibold text-base-content/60">
