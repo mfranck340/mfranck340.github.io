@@ -1,11 +1,12 @@
 ---
+import CarouselControls from "../components/CarouselControls.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { news } from '../content/news';
 import { publications } from '../content/publications';
 import commitCity from '../assets/home/commit-city.webp?url';
 import driveStack from '../assets/home/drivestack.webp?url';
 import minishell from '../assets/home/minishell.webp?url';
-import { CONTACT_EMAIL, LINKEDIN_URL, GITHUB_URL, SCHOLAR_URL, ORCID_URL, CV_PDF, SITE_TITLE, SITE_DESCRIPTION } from '../config';
+import { CONTACT_EMAIL, LINKEDIN_URL, GITHUB_URL, SCHOLAR_URL, ORCID_URL, CV_PDF, PROFESSIONAL_TITLE, SITE_TITLE, SITE_DESCRIPTION } from '../config';
 
 const homeUrl = new URL('/', Astro.site ?? Astro.url.origin);
 const websiteId = new URL('#website', homeUrl).href;
@@ -55,47 +56,60 @@ const skills = [
   { area: 'Systems & Observability', items: ['Linux', 'Docker', 'Kubernetes', 'ROS 2', 'OpenTelemetry', 'Prometheus', 'Grafana'] },
 ];
 
-const featuredProject = {
-  slug: 'route-tracking-benchmark',
-  image: '/publications/carla-route-tracking.webp',
-  alt: 'Simulated car following a street route in CARLA',
-  context: 'IEEE ITSC 2026 · First author',
-  title: 'Benchmark of four driving controllers',
-  problem: 'Driving controllers are hard to compare when each one runs under different conditions.',
-  work: 'I ran LQR, MPC, Adaptive MPC and DeePC in the CARLA simulator with the same routes, limits and metrics, and published the code and logs.',
+const driveStackProject = {
+  slug: 'drive-stack',
+  image: driveStack,
+  imagePosition: 'center',
+  alt: 'DriveStack cockpit showing vehicle speed and the simulated road in CARLA',
+  context: 'Public repository · Simulation',
+  title: 'DriveStack',
+  description: 'I built a distributed driving simulation in CARLA. A ROS 2 controller follows a predefined route while OpenTelemetry collects timing and sensor data.',
   results: [
-    { value: '0.9 ms', label: 'Adaptive MPC compute time (p95), down from 4.0 ms with MPC' },
-    { value: '96 ms', label: 'Public DeePC version (p95), over the 50 ms control step' },
+    { value: 'Docker Compose', label: 'Runs the simulation and controller' },
+    { value: 'k3s', label: 'Optional monitoring on a single Kubernetes node' },
   ],
-  stack: 'Python · CARLA · Docker · acados',
-  links: [
-    { label: 'Code and logs', url: 'https://github.com/mfranck340/route-tracking-benchmark' },
-    { label: 'Paper details', url: '/publications/model-based-to-data-driven-route-tracking-itsc2026/' },
-  ],
+  stack: 'ROS 2 · Docker · OpenTelemetry · Prometheus · Grafana',
+  links: [{ label: 'Code and dashboards', url: 'https://github.com/mfranck340/drive-stack' }],
 };
 
 const projects = [
+  driveStackProject,
   {
-    slug: 'drive-stack',
-    image: driveStack,
-    imagePosition: '12% 30%',
-    context: 'Open source · Simulation',
-    title: 'DriveStack',
-    problem: 'Find out whether a ROS 2 control loop keeps up while the car drives.',
-    work: 'Connected a CARLA simulation and a Qt cockpit to Grafana through OpenTelemetry.',
-    result: 'Ten dashboards for control timing, sensor rates and node health.',
-    links: [{ label: 'Code and dashboards', url: 'https://github.com/mfranck340/drive-stack' }],
+    slug: 'inartrans',
+    alt: 'Trackside camera images pass through object detection to the freight wagon’s digital twin.',
+    image: '/publications/railway-digital-twin.webp',
+    imagePosition: '30% center',
+    context: 'Industrial R&D · Data ingestion',
+    title: 'INARTRANS 4.0',
+    problem: 'INARTRANS 4.0 turns trackside images into freight-wagon inspection records.',
+    work: 'I built a Python service with FastAPI to ingest images and store detections in MongoDB.',
+    result: 'The detection records feed the digital twin of each wagon.',
+    links: [{ label: 'Related IEEE ITSC 2026 paper', url: '/publications/freight-wagon-monitoring-digital-twin-itsc2026/' }],
   },
   {
-    slug: 'autonomous-car-demos',
-    image: '/news/avad-demo-2024.jpg',
-    imagePosition: '62% 84%',
-    context: 'RobeSafe · Real vehicle',
-    title: 'Live demos on an autonomous car',
-    problem: 'Show the group’s driving software working on a real car, in front of the public.',
-    work: 'Tested the software on the vehicle with the RobeSafe team.',
-    result: 'Two public demos, in 2024 and 2025.',
-    links: [{ label: 'About the AVAD event', url: 'https://cultura.uah.es/es/evento/Coche-autonomo.-Proyecto-AVAD/' }],
+    slug: 'route-tracking-benchmark',
+    image: '/publications/carla-route-tracking.webp',
+    imagePosition: 'center',
+    context: 'IEEE ITSC 2026 · First author',
+    title: 'Route Tracking Benchmark',
+    problem: 'This benchmark compares four real-time controllers under identical conditions.',
+    work: 'I measured tracking accuracy and compute latency for LQR, MPC, Adaptive MPC and DeePC in CARLA.',
+    result: 'A reproducible Python and Docker workflow with code and simulation logs.',
+    links: [
+      { label: 'Code and logs', url: 'https://github.com/mfranck340/route-tracking-benchmark' },
+      { label: 'Paper details', url: '/publications/model-based-to-data-driven-route-tracking-itsc2026/' },
+    ],
+  },
+  {
+    slug: 'commit-city',
+    image: commitCity,
+    imagePosition: '75% 70%',
+    context: 'Developer automation · GitHub Action',
+    title: 'Commit City',
+    problem: 'Commit City shows a year of GitHub activity at a glance.',
+    work: 'I wrote a GitHub Action that turns each day of contributions into a building.',
+    result: 'An animated city in a single SVG, with no JavaScript.',
+    links: [{ label: 'Code', url: 'https://github.com/mfranck340/commit-city' }],
   },
   {
     slug: 'minishell',
@@ -103,41 +117,41 @@ const projects = [
     imagePosition: 'left 22%',
     context: '42 Madrid · Team of two',
     title: 'Minishell',
-    problem: 'Rebuild the core of a Unix shell in C.',
-    work: 'Built the parser, pipes, redirections, heredocs and signal handling with a teammate.',
-    result: 'A working shell with seven built-in commands.',
+    problem: 'A teammate and I rebuilt the core of a Unix shell in C.',
+    work: 'We implemented parsing, pipes, redirections, heredocs and signal handling.',
+    result: 'A shell that runs commands in child processes and connects them with pipes.',
     links: [{ label: 'Code', url: 'https://github.com/mfranck340/minishell' }],
   },
   {
-    slug: 'commit-city',
-    image: commitCity,
-    imagePosition: '75% 70%',
-    context: 'Open source · GitHub Action',
-    title: 'Commit City',
-    problem: 'Show a year of GitHub activity at a glance.',
-    work: 'Wrote a GitHub Action that turns each day of contributions into a building.',
-    result: 'An animated city in a single SVG, with no JavaScript.',
-    links: [{ label: 'Code', url: 'https://github.com/mfranck340/commit-city' }],
+    slug: 'autonomous-car-demos',
+    image: '/news/avad-demo-2024.jpg',
+    imagePosition: '62% 84%',
+    context: 'RobeSafe · Real vehicle',
+    title: 'Autonomous Car Demos',
+    problem: 'The RobeSafe team demonstrated autonomous driving on a real car.',
+    work: 'I tested the software on the vehicle with a safety driver on board.',
+    result: 'Two public demos, in 2024 and 2025.',
+    links: [{ label: 'About the AVAD event', url: 'https://cultura.uah.es/es/evento/Coche-autonomo.-Proyecto-AVAD/' }],
   },
 ];
 ---
 
-<BaseLayout title="Franck Fierro | Software Engineer in Madrid" sideBarActiveItemID="home">
+<BaseLayout title={`${SITE_TITLE} | ${PROFESSIONAL_TITLE}`} sideBarActiveItemID="home">
   <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(profile).replace(/</g, '\\u003c')} />
   <section class="pb-8 sm:mt-5" aria-labelledby="home-title">
     <div class="flex items-center gap-4">
       <img src="/profile.webp" alt="" width="64" height="64" class="h-16 w-16 shrink-0 rounded-full object-cover lg:hidden" />
       <h1 id="home-title" class="text-4xl font-bold sm:text-5xl">Franck Fierro</h1>
     </div>
-    <p class="text-balance py-3 text-2xl font-bold text-primary sm:text-3xl">Software Engineer · Backend, Data &amp; Real-Time Systems</p>
+    <p class="text-balance py-3 text-2xl font-bold text-primary sm:text-3xl">{PROFESSIONAL_TITLE}</p>
     <p class="max-w-3xl text-lg text-base-content/80">
-      I build reliable, data-heavy software that runs on real hardware: sensor and telemetry pipelines,
-      real-time control and performance benchmarking for autonomous vehicles, with a background in security.
+      I build Python services, distributed software and observability infrastructure for complex engineering systems.
+      My work combines industrial data ingestion, system reliability and performance engineering across applied R&amp;D projects.
     </p>
-    <p class="mt-3 max-w-3xl text-base-content/65">
-      Currently a PhD researcher in AI for autonomous driving at the
+    <p class="mt-3 max-w-3xl text-base-content/75">
+      I research AI for autonomous driving as a PhD candidate at the
       <a href="https://www.linkedin.com/company/robesafe-research-group/" class="link link-primary no-underline" data-analytics-event="profile_link_click" data-analytics-category="engagement" data-analytics-label="robesafe_group">RobeSafe Research Group</a>,
-      University of Alcalá. B.Sc. Computer Science and M.Sc. Cybersecurity, where I
+      University of Alcalá. In my cybersecurity master’s programme, I
       <a href="/news/#cybersecurity-masters-extraordinary-award" class="link link-primary underline-offset-4">ranked first in my cohort</a>.
     </p>
 
@@ -152,103 +166,112 @@ const projects = [
     </div>
   </section>
 
-  <section class="border-t border-base-300 pb-10 pt-8" aria-labelledby="selected-work">
+  <section class="border-t border-base-300 pb-10 pt-8" aria-labelledby="selected-work" data-carousel="project">
     <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
       <h2 id="selected-work" class="text-3xl font-bold sm:text-4xl">Selected work</h2>
-      <a href={`${GITHUB_URL}?tab=repositories`} target="_blank" rel="noopener" class="btn btn-outline h-11 min-h-11 shrink-0 gap-2 rounded-lg px-4" data-analytics-event="social_click" data-analytics-category="engagement" data-analytics-label="home_all_code">
-        All code <span aria-hidden="true" class="text-lg leading-none">→</span>
-      </a>
+      <div class="flex flex-wrap items-center gap-3">
+        <CarouselControls label="project" count={projects.length} />
+        <a href={`${GITHUB_URL}?tab=repositories`} target="_blank" rel="noopener" class="btn btn-outline h-11 min-h-11 shrink-0 gap-2 rounded-lg px-4" data-analytics-event="social_click" data-analytics-category="engagement" data-analytics-label="home_all_code">
+          All code <span aria-hidden="true" class="text-lg leading-none">→</span>
+        </a>
+      </div>
     </div>
 
-    <article class="grid overflow-hidden rounded-xl border border-base-300 bg-base-100 transition-colors hover:border-primary/60 focus-within:border-primary md:grid-cols-2">
-      <img src={featuredProject.image} alt={featuredProject.alt} class="aspect-video h-full w-full object-cover md:aspect-auto" decoding="async" />
-      <div class="flex flex-col p-5 sm:p-6">
-        <p class="mb-2 text-sm font-medium text-primary">{featuredProject.context}</p>
-        <h3 class="text-balance text-2xl font-bold leading-snug">{featuredProject.title}</h3>
-        <p class="mt-3 text-base-content/75">{featuredProject.problem} {featuredProject.work}</p>
-        <dl class="mt-5 grid grid-cols-2 gap-4">
-          {featuredProject.results.map((result) => (
-            <div class="flex flex-col-reverse justify-end border-l-2 border-primary pl-3">
-              <dt class="text-sm leading-snug text-base-content/70">{result.label}</dt>
-              <dd class="text-3xl font-bold">{result.value}</dd>
-            </div>
-          ))}
-        </dl>
-        <p class="mt-5 text-sm text-base-content/70">{featuredProject.stack}</p>
-        <p class="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-4 text-sm font-semibold text-primary">
-          {featuredProject.links.map((link) => (
-              <a href={link.url} class="hover:underline" target={link.url.startsWith('http') ? '_blank' : undefined} rel={link.url.startsWith('http') ? 'noopener' : undefined} data-analytics-event="project_link_click" data-analytics-category="projects" data-analytics-label={`${featuredProject.slug}:${link.label}`}>
-                {link.label} <span aria-hidden="true">→</span>
-              </a>
-            ))}
-        </p>
-      </div>
-    </article>
-
-    <div class="mt-4 grid gap-4 md:grid-cols-2">
-      {projects.map((project) => (
-        <article class="flex flex-col rounded-xl border border-base-300 bg-base-100 p-5 transition-colors hover:border-primary/60 focus-within:border-primary">
-          <div class="flex items-center gap-4">
-            <img src={project.image} alt="" class="h-20 w-20 shrink-0 rounded-lg object-cover" style={`object-position: ${project.imagePosition};`} loading="lazy" decoding="async" />
-            <div class="min-w-0">
-              <p class="mb-1 text-sm font-medium text-primary">{project.context}</p>
-              <h3 class="text-balance text-xl font-bold leading-snug">{project.title}</h3>
-            </div>
-          </div>
-          <dl class="mt-4 space-y-2 text-base-content/75">
-            {[['Problem', project.problem], ['My work', project.work], ['Result', project.result]].map(([label, text]) => (
-              <div class="grid grid-cols-[4.5rem_1fr] gap-2">
-                <dt class="text-sm font-semibold leading-6 text-base-content">{label}</dt>
-                <dd class="leading-6">{text}</dd>
-              </div>
-            ))}
-          </dl>
-          <p class="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-4 text-sm font-semibold text-primary">
-            {project.links.map((link) => (
-                <a href={link.url} class="hover:underline" target={link.url.startsWith('http') ? '_blank' : undefined} rel={link.url.startsWith('http') ? 'noopener' : undefined} data-analytics-event="project_link_click" data-analytics-category="projects" data-analytics-label={`${project.slug}:${link.label}`}>
+    <div class="grid scroll-mt-20 rounded-xl shadow-md lg:scroll-mt-4" data-project-track>
+      {projects.map((project, index) => (
+        <article aria-hidden={index !== 0} class="col-start-1 row-start-1 grid grid-rows-[auto_1fr] overflow-hidden md:grid-rows-[auto] rounded-xl border border-primary/25 bg-base-100 focus-within:border-primary md:grid-cols-[53%_1fr]">
+          <img
+            src={project.image}
+            alt={'alt' in project ? project.alt : ''}
+            class:list={[
+              'aspect-video w-full md:h-full md:min-h-0 md:aspect-auto',
+              project.slug === 'inartrans' ? 'bg-[#eef7f7] object-contain' : 'object-cover',
+            ]}
+            decoding="async"
+          />
+          <div class="flex min-w-0 flex-col justify-center p-5 sm:p-7">
+            <p class="mb-2 text-sm font-medium text-primary">{project.context}</p>
+            <h3 tabindex="-1" class="text-balance text-3xl font-bold leading-tight focus-visible:outline-primary sm:text-4xl">{project.title}</h3>
+            {'description' in project ? (
+              <>
+                <p class="mt-3 text-base-content/75">{project.description}</p>
+                <dl class="mt-5 grid grid-cols-2 gap-4">
+                  {project.results.map((result) => (
+                    <div class="flex flex-col-reverse justify-end border-l-2 border-primary pl-3">
+                      <dt class="text-sm leading-snug text-base-content/80">{result.label}</dt>
+                      <dd class="text-lg font-bold">{result.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p class="mt-5 text-sm text-base-content/80">{project.stack}</p>
+              </>
+            ) : (
+              <>
+                <p class="mt-3 text-base-content/75">{project.problem} {project.work}</p>
+                <p class="mt-5 border-l-2 border-primary pl-3 text-base-content/80">{project.result}</p>
+              </>
+            )}
+            <p class="flex flex-wrap gap-3 pt-6">
+              {project.links.map((link, linkIndex) => (
+                <a href={link.url} class:list={["btn h-auto min-h-11 rounded-lg py-2", linkIndex ? "btn-outline" : "btn-primary"]} target={link.url.startsWith('http') ? '_blank' : undefined} rel={link.url.startsWith('http') ? 'noopener' : undefined} data-analytics-event="project_link_click" data-analytics-category="projects" data-analytics-label={`${project.slug}:${link.label}`}>
                   {link.label} <span aria-hidden="true">→</span>
                 </a>
               ))}
-          </p>
+            </p>
+          </div>
         </article>
+      ))}
+    </div>
+
+    <div
+      class="mt-3 flex snap-x gap-3 overflow-x-auto py-1 md:grid md:grid-cols-5"
+      role="group"
+      aria-label="Choose another featured project"
+      data-project-list
+    >
+      {projects.map((project, index) => (
+        <button
+          type="button"
+          hidden={index === 0}
+          class="w-36 shrink-0 snap-start overflow-hidden rounded-lg border border-base-300 bg-base-100 text-left transition-colors hover:border-primary hover:text-primary focus-visible:outline focus-visible:-outline-offset-2 focus-visible:outline-primary md:w-full"
+          aria-label={`Feature ${project.title}`}
+        >
+          <img
+            src={project.image}
+            alt=""
+            class="h-16 w-full object-cover md:h-20"
+            style={`object-position: ${project.imagePosition};`}
+            decoding="async"
+          />
+          <span class="flex min-h-14 items-center px-3 py-2 text-sm font-semibold leading-5">{project.title}</span>
+        </button>
       ))}
     </div>
 
     <dl class="mt-8 grid gap-5 md:grid-cols-3" aria-label="Core skills">
       {skills.map(({ area, items }) => (
         <div>
-          <dt class="mb-2 text-sm font-semibold text-base-content/70">{area}</dt>
+          <dt class="mb-2 text-sm font-semibold text-base-content/80">{area}</dt>
           <dd class="flex flex-wrap gap-2">{items.map((skill) => <span class="badge badge-outline badge-lg">{skill}</span>)}</dd>
         </div>
       ))}
     </dl>
   </section>
 
-  <section class="mb-12 border-t border-base-300 pt-8" aria-labelledby="latest-news" data-news-queue>
+  <section class="mb-12 border-t border-base-300 pt-8" aria-labelledby="latest-news" data-carousel="news">
     <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
       <h2 id="latest-news" class="text-3xl font-bold sm:text-4xl">Latest News</h2>
       <div class="flex flex-wrap items-center gap-3">
-        <div class="hidden items-center gap-2" role="group" aria-label="News controls" data-news-controls>
-          <button type="button" class="btn btn-circle btn-outline h-11 min-h-11 w-11" aria-label="Previous news" data-news-previous>
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
-          </button>
-          <button type="button" class="btn btn-circle btn-outline h-11 min-h-11 w-11" aria-label="Pause automatic news" data-news-toggle>
-            <svg xmlns="http://www.w3.org/2000/svg" data-icon-pause class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6v12M15 6v12" /></svg>
-            <svg xmlns="http://www.w3.org/2000/svg" data-icon-play class="hidden h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z" /></svg>
-          </button>
-          <button type="button" class="btn btn-circle btn-outline h-11 min-h-11 w-11" aria-label="Next news" data-news-next>
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-          </button>
-        </div>
+        <CarouselControls label="news" count={latestNews.length} />
         <a href="/news/" class="btn btn-primary h-11 min-h-11 shrink-0 gap-2 rounded-lg px-4 shadow-sm hover:shadow-md" data-analytics-event="navigation_click" data-analytics-category="navigation" data-analytics-label="latest_news_view_all">
           All news <span aria-hidden="true" class="text-lg leading-none">→</span>
         </a>
       </div>
     </div>
 
-    <div class="relative flex snap-x snap-mandatory gap-4 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" data-news-track>
+    <div class="relative -mx-1 -my-5 flex snap-x snap-mandatory scroll-px-1 px-1 py-5 gap-4 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" data-news-track>
       {latestNews.map((item, index) => (
-        <article class="w-[85%] shrink-0 snap-start overflow-hidden rounded-xl border border-base-300 bg-base-100 transition-colors hover:border-primary/60 focus-within:border-primary sm:w-[calc((100%-1rem)/2)] md:w-[calc((100%-2rem)/3)]">
+        <article class="w-[85%] shrink-0 snap-start overflow-hidden rounded-xl border border-base-300 bg-base-100 transition motion-reduce:transition-none hover:border-primary/60 focus-within:border-primary sm:w-[calc((100%-1rem)/2)] md:w-[calc((100%-2rem)/3)]">
           <a
             href={item.href}
             aria-labelledby={`latest-news-title-${index}`}
@@ -261,7 +284,7 @@ const projects = [
               <img src={item.image} alt="" class="aspect-video w-full object-cover" loading="lazy" decoding="async" />
             )}
             <div class="flex flex-1 flex-col p-5">
-              <p class="mb-2 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm font-medium text-base-content/70">
+              <p class="mb-2 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm font-medium text-base-content/80">
                 <span>{item.date} {item.year}</span>
                 {item.publicationVenue && <span class="text-primary">{item.publicationVenue}</span>}
               </p>
@@ -277,28 +300,102 @@ const projects = [
     </div>
   </section>
 
+  <style>
+    [data-project-track] article {
+      transition: opacity 300ms ease;
+    }
+    [data-project-track] article[aria-hidden="true"] {
+      visibility: hidden;
+      opacity: 0;
+    }
+    /* Leave room for the last mobile card to snap to the same start as the others. */
+    @media (max-width: 639px) {
+      [data-news-track]::after {
+        content: "";
+        flex: 0 0 calc(15% - 1rem);
+      }
+    }
+    @media (hover: hover) and (pointer: fine) {
+      [data-news-track] article:is(:hover, :focus-within) {
+        z-index: 1;
+        transform: scale(1.06);
+        box-shadow: 0 4px 10px rgb(0 0 0 / 0.12);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      [data-project-track] article {
+        transition: none;
+      }
+    }
+  </style>
+
   <script>
-    let stopNewsQueue = () => {};
+    type ShowPosition = (index: number) => void;
 
-    function setupNewsQueue() {
-      stopNewsQueue();
-      const section = document.querySelector<HTMLElement>('[data-news-queue]');
-      const track = section?.querySelector<HTMLElement>('[data-news-track]');
-      const controls = section?.querySelector<HTMLElement>('[data-news-controls]');
-      const toggle = section?.querySelector<HTMLButtonElement>('[data-news-toggle]');
-      if (!section || !track || !controls || !toggle || track.children.length < 2) return;
+    function projectRotation(section: HTMLElement, track: HTMLElement, showPosition: ShowPosition) {
+      const slides = Array.from(track.children);
+      const cards = section.querySelectorAll<HTMLButtonElement>('[data-project-list] button');
+      let current = 0;
+      const select = (index: number) => {
+        slides[current].setAttribute('aria-hidden', 'true');
+        cards[current].hidden = false;
+        current = index;
+        slides[current].setAttribute('aria-hidden', 'false');
+        cards[current].hidden = true;
+        showPosition(current);
+      };
+      cards.forEach((card, index) => {
+        card.onclick = () => {
+          select(index);
+          // The selected thumbnail disappears, so move keyboard focus to the new project.
+          slides[index].querySelector('h3')?.focus({ preventScroll: true });
+          if (track.getBoundingClientRect().top < 64) {
+            track.scrollIntoView({ block: 'start' });
+          }
+        };
+      });
+      return (direction: number) => select((current + direction + slides.length) % slides.length);
+    }
 
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-      let playing = !reducedMotion.matches;
-      let hovered = false;
-      let visible = false;
-      let lastMove = Date.now();
+    function newsRotation(track: HTMLElement, reducedMotion: MediaQueryList, showPosition: ShowPosition) {
+      // Keep the original numbering when the queue recycles its first or last item.
+      const cards = Array.from(track.querySelectorAll<HTMLElement>('article'));
       let lastMoveStart = 0;
       let target = 0;
 
-      const move = (direction: 1 | -1) => {
-        const [first, second] = track.children as unknown as HTMLElement[];
-        const step = second.offsetLeft - first.offsetLeft;
+      // Measure unscaled layout positions, even while a news card is enlarged.
+      const stepSize = () => {
+        const first = track.children[0] as HTMLElement;
+        const second = track.children[1] as HTMLElement;
+        return second.offsetLeft - first.offsetLeft;
+      };
+      const updatePosition = () => {
+        const active = track.querySelector<HTMLElement>('article:has(:focus-visible), article:hover');
+        const index = Math.round(track.scrollLeft / stepSize());
+        const current = active ?? track.children[index];
+        if (current) showPosition(cards.indexOf(current as HTMLElement));
+      };
+
+      for (const card of cards) {
+        const highlight = () => {
+          // Grow towards the centre so the scroll container never cuts off the outer cards.
+          const left = card.offsetLeft - track.scrollLeft;
+          const right = track.clientWidth - left - card.offsetWidth;
+          card.style.transformOrigin = left < 12 ? 'left' : right < 12 ? 'right' : 'center';
+          showPosition(cards.indexOf(card));
+        };
+        card.onpointerenter = (event) => {
+          if (event.pointerType === 'mouse') highlight();
+        };
+        card.addEventListener('focusin', highlight);
+        card.onpointerleave = updatePosition;
+        card.addEventListener('focusout', () => requestAnimationFrame(updatePosition));
+      }
+      track.onscroll = updatePosition;
+      updatePosition();
+
+      return (direction: number) => {
+        const step = stepSize();
         const behavior = reducedMotion.matches ? 'instant' : 'smooth';
         // While a move is still animating, count from where it is heading.
         let index = Date.now() - lastMoveStart < 700 ? target : Math.round(track.scrollLeft / step);
@@ -306,7 +403,7 @@ const projects = [
         // At either end, recycle a card so the queue never runs out.
         if (direction === 1 && index >= lastIndex) {
           const position = track.scrollLeft - step;
-          track.append(first);
+          track.append(track.firstElementChild!);
           track.scrollTo({ left: position, behavior: 'instant' });
           index -= 1;
         } else if (direction === -1 && index <= 0) {
@@ -318,11 +415,34 @@ const projects = [
         target = index + direction;
         track.scrollTo({ left: target * step, behavior });
         lastMoveStart = Date.now();
+        showPosition(cards.indexOf(track.children[target] as HTMLElement));
+      };
+    }
+
+    function setupCarousel(section: HTMLElement) {
+      const track = section.querySelector<HTMLElement>('[data-project-track], [data-news-track]');
+      const controls = section.querySelector<HTMLElement>('[data-carousel-controls]');
+      if (!track || !controls || track.children.length < 2) return;
+      const label = section.dataset.carousel;
+      const toggle = controls.querySelector<HTMLButtonElement>('[data-carousel-toggle]')!;
+      const position = controls.querySelector<HTMLElement>('[data-position]')!;
+      const showPosition = (index: number) => { position.textContent = String(index + 1); };
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const rotate = label === 'project'
+        ? projectRotation(section, track, showPosition)
+        : newsRotation(track, reducedMotion, showPosition);
+
+      let playing = !reducedMotion.matches;
+      let visible = false;
+      let hovered = false;
+      let lastMove = Date.now();
+      const move = (direction: number) => {
+        rotate(direction);
         lastMove = Date.now();
       };
 
       const updateToggle = () => {
-        toggle.setAttribute('aria-label', playing ? 'Pause automatic news' : 'Play automatic news');
+        toggle.setAttribute('aria-label', playing ? `Pause automatic ${label}` : `Play automatic ${label}`);
         toggle.querySelector('[data-icon-pause]')?.classList.toggle('hidden', !playing);
         toggle.querySelector('[data-icon-play]')?.classList.toggle('hidden', playing);
       };
@@ -330,8 +450,8 @@ const projects = [
       controls.classList.remove('hidden');
       controls.classList.add('flex');
       updateToggle();
-      section.querySelector<HTMLElement>('[data-news-previous]')!.onclick = () => move(-1);
-      section.querySelector<HTMLElement>('[data-news-next]')!.onclick = () => move(1);
+      section.querySelector<HTMLElement>('[data-carousel-previous]')!.onclick = () => move(-1);
+      section.querySelector<HTMLElement>('[data-carousel-next]')!.onclick = () => move(1);
       toggle.onclick = () => {
         playing = !playing;
         lastMove = Date.now();
@@ -339,29 +459,31 @@ const projects = [
       };
       section.onpointerenter = (event) => { hovered = event.pointerType === 'mouse'; };
       section.onpointerleave = () => { hovered = false; lastMove = Date.now(); };
-      track.ontouchstart = () => { lastMove = Date.now(); };
-      track.ontouchend = () => { lastMove = Date.now(); };
+      let touching = false;
+      section.ontouchstart = () => { touching = true; };
+      section.ontouchend = section.ontouchcancel = () => { touching = false; lastMove = Date.now(); };
 
       const observer = new IntersectionObserver(([entry]) => {
-        visible = entry.isIntersecting;
+        visible = entry.intersectionRatio >= 0.4;
         lastMove = Date.now();
       }, { threshold: 0.4 });
       observer.observe(track);
 
       const timer = window.setInterval(() => {
         const focused = section.contains(document.activeElement) && document.activeElement?.matches(':focus-visible');
-        const blocked = !playing || hovered || focused || !visible || document.hidden || document.querySelector('dialog[open]');
+        const blocked = !playing || hovered || touching || focused || !visible || document.hidden || document.querySelector('dialog[open]');
         if (blocked) lastMove = Date.now();
         else if (Date.now() - lastMove >= 5000) move(1);
       }, 250);
 
-      stopNewsQueue = () => {
+      document.addEventListener('astro:before-swap', () => {
         window.clearInterval(timer);
         observer.disconnect();
-      };
+      }, { once: true });
     }
 
-    document.addEventListener('astro:page-load', setupNewsQueue);
-    document.addEventListener('astro:before-swap', () => stopNewsQueue());
+    document.addEventListener('astro:page-load', () => {
+      document.querySelectorAll<HTMLElement>('[data-carousel]').forEach(setupCarousel);
+    });
   </script>
 </BaseLayout>

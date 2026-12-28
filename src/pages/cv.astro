@@ -1,54 +1,53 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import TimeLineElement from "../components/cv/TimeLine.astro";
-import { CV_PDF } from "../config";
+import { publications } from "../content/publications";
+import { CV_PDF, PROFESSIONAL_TITLE } from "../config";
 
 const highlights = [
   { value: "2+ yrs", label: "Building software for real autonomous vehicles" },
-  { value: "7", label: "Publications (IEEE ITSC, IEEE IV, Sensors, ROBOT, EDUEMER)" },
+  { value: publications.length, label: "Publications (IEEE ITSC, IEEE IV, Sensors, ROBOT, EDUEMER)" },
   { value: "Top 1", label: "M.Sc. Cybersecurity, Extraordinary Award" },
 ];
 
 const skills = [
-  { group: "Backend & Data", items: ["Python", "FastAPI", "Uvicorn", "MongoDB", "SQL", "MySQL", "PostgreSQL"] },
-  { group: "Systems & Cloud", items: ["Linux", "Docker", "Kubernetes", "Helm", "ROS 2", "MQTT", "Azure"] },
-  { group: "Observability", items: ["OpenTelemetry", "Prometheus", "Grafana"] },
-  { group: "Other languages & ML", items: ["C", "Java", "JavaScript", "TypeScript", "PyTorch"] },
-  { group: "Quality & Delivery", items: ["Code review", "Testing", "GitHub Actions", "CI/CD"] },
-  { group: "Security", items: ["Threat modelling"] },
+  { group: "Backend & data · Research", items: ["Python", "FastAPI", "MongoDB"] },
+  { group: "Distributed systems · Lab", items: ["Linux", "Docker", "Kubernetes", "Helm", "ROS 2"] },
+  { group: "Observability · Research", items: ["OpenTelemetry", "Prometheus", "Grafana", "Loki", "Tempo"] },
+  { group: "Performance · Research", items: ["CARLA", "Benchmarking", "Latency analysis"] },
+  { group: "Development · Personal projects", items: ["Node.js", "JavaScript", "GitHub Actions", "Testing", "CI/CD"] },
+  { group: "Programming & data · Coursework", items: ["C", "Unix", "SQL", "MySQL", "Peer code review"] },
 ];
 
 const languages = [
   { name: "Spanish", level: "Native" },
-  { name: "English", level: "Full professional proficiency" },
+  { name: "English", level: "Professional proficiency · International conference presentations" },
 ];
 
 const experience = [
   {
-    title: "Software & Research Engineer, Autonomous Driving",
+    title: "Software & Research Engineer",
     subtitle: "Apr 2024 - Present / RobeSafe, University of Alcalá",
     badge: "Engineering",
     points: [
-      "Automated the record of freight wagon inspections for INARTRANS 4.0, an industrial R&D project led by ACCIONA. I built the Python service with FastAPI that receives trackside images and stores every detection in MongoDB, and deployed and configured the team's vision models (0.90 precision, 0.93 recall).",
-      "Delivered two public demos of a self-driving car with people crossing in front of it (2024 and 2025) with the RobeSafe team, testing its software on the real vehicle with a safety driver ready to take over.",
-      "Reached 20 Hz with a data-driven controller (DeePC), twice the 10 Hz used on the real car, by building its GPU version. That car also runs my observability system and an LQR controller I contributed to.",
-      "Reviewed the full vehicle and simulation codebase, written by several people, migrated it from ROS 1 to ROS 2 and built its run console. It completed 21 of 21 missions in simulation without a collision.",
-      "Cut 95th-percentile compute time by 78% (from 4.0 to 0.9 ms) on a predictive controller by developing an adaptive version, and compared four controllers in a public Python benchmark with 36 recorded runs (first author, IEEE ITSC 2026).",
-      "Cut recovery after a simulated power loss from a manual restart to 30 seconds, unattended, by moving monitoring from Docker Compose to a two-node Kubernetes (k3s) lab with Helm.",
-      "Built an observability stack with OpenTelemetry, Prometheus, Loki, Tempo and Grafana, isolated so that the 10 Hz control loop stays on time in simulation even with monitoring down.",
+      "Built a Python service with FastAPI for INARTRANS 4.0 that ingests freight-wagon inspection images and stores detections in MongoDB.",
+      "Isolated OpenTelemetry collection and monitoring from the simulated control loop. Deployed monitoring services with Helm in a Kubernetes lab so they could restart automatically after a simulated power loss.",
+      "Benchmarked four route-tracking controllers in Docker using CARLA. Measured tracking accuracy and per-step latency, and published the Python code and simulation logs.",
+      "Migrated the shared vehicle software from ROS 1 to ROS 2 and built a console to launch and manage simulated missions.",
+      "Tested autonomous driving software with the RobeSafe team for public demonstrations in 2024 and 2025, with a safety driver on board.",
     ],
   },
   {
     title: "Research Engineering Intern",
     subtitle: "Apr 2024 - Jul 2024 / RobeSafe, University of Alcalá",
     badge: "Internship",
-    points: ["Built a ROS 2 robot platform that the university still uses for teaching."],
+    points: ["Integrated robot hardware and configured ROS 2 communication on Linux for university robotics classes."],
   },
   {
-    title: "Software Developer",
+    title: "Software Developer Intern",
     subtitle: "Jun 2023 - Sep 2023 / PLENUM Ingenieros, Madrid",
     badge: "Software",
-    points: ["Saved a 4-person engineering team hours of manual work by scripting 3D modelling tasks for Autodesk Revit in Dynamo."],
+    points: ["Automated recurring 3D modelling tasks in Autodesk Revit with Dynamo scripts."],
   },
 ];
 
@@ -72,28 +71,28 @@ const education = [
     description: "Project-based programme in C and Unix systems programming, with peer code reviews given and received.",
   },
   {
-    title: "B.Sc. in Computer Science",
+    title: "B.Sc. in Computer Engineering",
     subtitle: "2019 - 2024 / University of Alcalá",
     badge: "B.Sc.",
-    description: "Thesis on TurtleBot 4 navigation in Matlab-ROS 2, 10/10 with honours. Used MySQL and Azure.",
+    description: "Thesis on TurtleBot 4 navigation in MATLAB and ROS 2, graded 10/10 with honours.",
   },
 ];
 ---
 
 <BaseLayout
-  title="Software Engineer CV"
-  description="View or download Franck Fierro’s CV. Experience in backend engineering, sensor data pipelines and autonomous driving, with Python, ROS 2 and a background in cybersecurity."
+  title={`CV · ${PROFESSIONAL_TITLE}`}
+  description="Franck Fierro’s software engineering CV covers Python backend services, distributed systems, observability and performance engineering in applied robotics research."
   sideBarActiveItemID="cv"
 >
   <section class="mb-10 mt-5">
     <div class="mb-8 flex flex-col gap-5 border-b border-base-300 pb-6 md:flex-row md:items-end md:justify-between">
       <div>
         <p class="text-sm font-semibold uppercase tracking-wide text-primary">Curriculum Vitae</p>
-        <h1 class="mt-1 text-4xl font-bold">Software Engineer · Backend, Data &amp; Real-Time Systems</h1>
+        <h1 class="mt-1 text-balance text-3xl font-bold sm:text-4xl">{PROFESSIONAL_TITLE}</h1>
         <p class="mt-3 max-w-3xl text-base-content/75">
-          I write code where a bug can cause a real accident. I have tested autonomous driving software on a real car,
-          built the FastAPI service behind a rail freight project led by ACCIONA, and cut p95 compute time by 78% on a
-          vehicle controller.
+          Software engineer with applied R&amp;D experience building Python services, distributed software and observability infrastructure.
+          I developed industrial data ingestion workflows and evaluated the reliability and performance of real-time systems.
+          I received the University of Alcalá’s Extraordinary Award for my master’s degree in Cybersecurity.
         </p>
       </div>
       <a
@@ -113,22 +112,7 @@ const education = [
       {highlights.map((h) => (
         <div class="rounded-lg border border-base-300 bg-base-100 p-5 shadow-sm">
           <p class="text-3xl font-bold text-primary">{h.value}</p>
-          <p class="mt-1 text-sm text-base-content/70">{h.label}</p>
-        </div>
-      ))}
-    </div>
-
-    <div class="mb-5 flex items-center gap-3">
-      <h2 class="text-3xl font-bold">Skills</h2>
-      <span class="h-px flex-1 bg-base-300"></span>
-    </div>
-    <div class="mb-10 grid gap-4 md:grid-cols-2">
-      {skills.map((s) => (
-        <div class="rounded-lg border border-base-300 bg-base-100 p-5 shadow-sm">
-          <p class="mb-3 text-sm font-semibold uppercase tracking-wide text-base-content/60">{s.group}</p>
-          <div class="flex flex-wrap gap-2">
-            {s.items.map((i) => <span class="badge badge-outline">{i}</span>)}
-          </div>
+          <p class="mt-1 text-sm text-base-content/80">{h.label}</p>
         </div>
       ))}
     </div>
@@ -144,6 +128,21 @@ const education = [
             {item.points.map((p) => <li>{p}</li>)}
           </ul>
         </TimeLineElement>
+      ))}
+    </div>
+
+    <div class="mb-5 flex items-center gap-3">
+      <h2 class="text-3xl font-bold">Technical Skills</h2>
+      <span class="h-px flex-1 bg-base-300"></span>
+    </div>
+    <div class="mb-10 grid gap-4 md:grid-cols-2">
+      {skills.map((s) => (
+        <div class="rounded-lg border border-base-300 bg-base-100 p-5 shadow-sm">
+          <p class="mb-3 text-sm font-semibold uppercase tracking-wide text-base-content/75">{s.group}</p>
+          <div class="flex flex-wrap gap-2">
+            {s.items.map((i) => <span class="badge badge-outline">{i}</span>)}
+          </div>
+        </div>
       ))}
     </div>
 
@@ -167,7 +166,7 @@ const education = [
       {languages.map((l) => (
         <div class="rounded-lg border border-base-300 bg-base-100 p-5 shadow-sm">
           <dt class="text-lg font-bold">{l.name}</dt>
-          <dd class="mt-1 text-sm text-base-content/70">{l.level}</dd>
+          <dd class="mt-1 text-sm text-base-content/80">{l.level}</dd>
         </div>
       ))}
     </dl>

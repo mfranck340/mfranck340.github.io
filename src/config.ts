@@ -2,8 +2,9 @@
 // You can import this data from anywhere in your site by using the `import` keyword.
 
 export const SITE_TITLE = 'Franck Fierro';
+export const PROFESSIONAL_TITLE = 'Software Engineer | Backend, Distributed & Real-Time Systems';
 export const SITE_DESCRIPTION =
-  'Franck Fierro is a software engineer in Madrid building backend software, sensor data pipelines and machine learning for real-time and autonomous systems.';
+  'Franck Fierro is a software engineer in Madrid building Python backend services and distributed systems, with a focus on observability and real-time performance.';
 export const GENERATE_SLUG_FROM_TITLE = true
 export const TRANSITION_API = true
 
